@@ -81,10 +81,10 @@
 </template>
 
 <script setup>
-import LineChart from './LineChart.vue';
-import BarChart from './BarChart.vue';
+import LineChart from '@/components/ui/charts/LineChart.vue';
+import BarChart from '@/components/ui/charts/BarChart.vue';
 import PieChart from '@/components/ui/charts/PieChart.vue';
-import DoughnutGaugeChart from './DoughnutGaugeChart.vue';
+import DoughnutGaugeChart from '@/components/ui/charts/DoughnutGaugeChart.vue';
 
 const { t } = useI18n();
 
@@ -94,34 +94,50 @@ const props = defineProps({
 
 const labels = computed(() => {
   if (props.progress.chart_type?.code === 'LINE' || props.progress.chart_type?.code === 'BAR') {
-    return props.progress.rows.map((r) => r.period);
+    return (props.progress.rows || []).map((p, idx) => `P${idx + 1} (${p.period})`);
   }
   return [t('charts.forecast'), t('charts.actual')];
 });
 
 const datasets = computed(() => {
+  if (!props.progress.rows) return [];
   if (props.progress.chart_type?.code === 'LINE' || props.progress.chart_type?.code === 'BAR') {
-    return [
+    const datasets = [
       {
         label: t('charts.forecast'),
         data: props.progress.rows.map((r) => r.target_value),
         borderColor: '#f97316',
         backgroundColor: 'rgba(249,115,22,0.3)',
       },
-      {
+    ];
+
+    if (showActual.value) {
+      datasets.push({
         label: t('charts.actual'),
-        data: props.progress.rows.map((r) => r.achieved_value ?? 0),
+        data: props.progress.rows.map((r) => r.achieved_value),
         borderColor: '#22c55e',
         backgroundColor: 'rgba(34,197,94,0.3)',
-      },
-    ];
+      });
+    }
+
+    return datasets;
   }
 
   return [
     {
-      data: props.progress.chart_type?.code === 'PIE' ? [props.progress.final_target_value, props.progress.overall_progress] : [props.progress.overall_progress, props.progress.final_target_value],
-      backgroundColor: props.progress.chart_type?.code === 'PIE' ? ['#3b82f6', '#22c55e'] : ['#e5e7eb', '#22c55e'],
+      data:
+        props.progress.chart_type?.code === 'PIE'
+          ? [props.progress.final_target_value, props.progress.overall_progress]
+          : [props.progress.overall_progress, props.progress.final_target_value],
+      backgroundColor:
+        props.progress.chart_type?.code === 'PIE' ? ['#3b82f6', '#22c55e'] : ['#e5e7eb', '#22c55e'],
     },
   ];
 });
+
+const showActual = computed(() => {
+  if (!props.progress.rows || !props.progress.rows.length) return false;
+  return props.progress.rows.some((p) => p.achieved_value > 0);
+});
+
 </script>

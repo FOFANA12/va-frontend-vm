@@ -251,53 +251,8 @@
         </h2>
         <hr class="border-t border-gray-200 w-full mb-0" />
       </div>
-      <div class="col-span-12">
-        <table class="min-w-full text-sm bg-white border border-gray-200 table-auto mt-6">
-          <thead class="bg-gray-100">
-            <tr>
-              <th class="p-2 border text-left w-1/5">
-                {{ t('report.periods.period') }}
-              </th>
-              <th class="p-2 border text-right w-1/5">{{ t('report.periods.planned') }} (P)</th>
-              <th class="p-2 border text-right w-1/5">{{ t('report.periods.realized') }} (Tr)</th>
-              <th class="p-2 border text-right w-1/5">
-                {{ t('report.periods.variance') }} (Tr - P)
-              </th>
-              <th class="p-2 border text-right w-1/5">
-                {{ t('report.periods.performanceIndex') }} (Tr / P)
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="(row, index) in result.progress.rows" :key="index" class="hover:bg-gray-50">
-              <td class="p-2 border truncate">{{ row.period }}</td>
-              <td class="p-2 border text-right">{{ row.planned_percent }} %</td>
-              <td class="p-2 border text-right">
-                {{ row.realized_percent !== null ? row.realized_percent + ' %' : 'N/A' }}
-              </td>
-              <td class="p-2 border text-right">
-                {{ row.variance !== null ? row.variance + ' %' : 'N/A' }}
-              </td>
-              <td class="p-2 border text-right">
-                {{ row.performance_index !== null ? row.performance_index : 'N/A' }}
-              </td>
-            </tr>
-
-            <tr v-if="!result.progress.rows || result.progress.rows.length === 0">
-              <td colspan="5" class="text-center py-4 text-gray-500">
-                {{ t('report.periods.noData') }}
-              </td>
-            </tr>
-          </tbody>
-          <tfoot>
-            <tr>
-              <td colspan="5" class="p-2 border text-right text-xl font-semibold">
-                % {{ t('report.periods.overallProgress') }} :
-                {{ result.progress.overall_progress }} %
-              </td>
-            </tr>
-          </tfoot>
-        </table>
+      <div class="col-span-12 mt-4">
+        <ActionChart v-if="result?.progress" :progress="result.progress" />
       </div>
     </div>
 
@@ -691,6 +646,7 @@ import PageStateWrapper from '@/components/layout/PageStateWrapper.vue';
 import { useCurrencyFormatter } from '@/composables/useCurrencyFormatter';
 const { formatCurrency } = useCurrencyFormatter();
 import PerformanceLineChart from '@/components/ui/charts/PerformanceLineChart.vue';
+import ActionChart from './components/ActionChart.vue';
 
 const { t } = useI18n();
 const route = useRoute();
