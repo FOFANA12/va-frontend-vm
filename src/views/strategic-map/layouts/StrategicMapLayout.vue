@@ -32,7 +32,7 @@
         </Tab>
 
         <Tab
-          v-if="hasPermission(PERMISSIONS.ACCESS_STAKEHOLDERS)"
+          v-if="hasPermission(PERMISSIONS.ACCESS_MAP_STAKEHOLDERS)"
           :to="{
             name: 'strategicMap-show-stakeholder',
             params: { id: route.params.id },

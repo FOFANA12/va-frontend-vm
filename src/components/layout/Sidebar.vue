@@ -370,6 +370,12 @@ const rawMenuGroups = [
         permission: PERMISSIONS.ACCESS_INDICATOR_CATEGORIES,
       },
       {
+        icon: Contact,
+        name: t('sidebar.settings.stakeholders'),
+        path: '/settings/stakeholders',
+        permission: PERMISSIONS.ACCESS_MAP_STAKEHOLDERS,
+      },
+      {
         icon: UserCog,
         name: t('sidebar.settings.users'),
         path: '/settings/users',

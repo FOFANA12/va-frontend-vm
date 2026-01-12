@@ -62,7 +62,6 @@ export const useSettingsMunicipalityStore = defineStore('settingsMunicipality', 
     try {
       const response = await api.get(endpoints.settings.municipality.find(id, mode));
       Object.assign(form.value, response.data.municipality);
-      console.log('DATA:', response.data);
 
       return response.data;
     } catch (error) {

@@ -58,7 +58,6 @@ export const useSettingsPaymentModeStore = defineStore('settingsPaymentMode', ()
     try {
       const response = await api.get(endpoints.settings.paymentMode.find(id, mode));
       Object.assign(form.value, response.data.payment_mode);
-      console.log('DATA:', response.data);
 
       return response.data;
     } catch (error) {

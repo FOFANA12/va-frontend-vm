@@ -8,7 +8,7 @@
     <!-- Action buttons -->
     <div class="flex justify-end mt-4 mb-4 gap-4">
       <Button
-        v-if="hasPermission(PERMISSIONS.MANAGE_STAKEHOLDERS) && selectedRows.length > 0"
+        v-if="hasPermission(PERMISSIONS.MANAGE_MAP_STAKEHOLDERS) && selectedRows.length > 0"
         :icon="Trash"
         variant="danger-outline"
         customClass="sm:px-4"
@@ -26,7 +26,7 @@
       </LinkButton>
 
       <Button
-        v-if="hasPermission(PERMISSIONS.MANAGE_STAKEHOLDERS)"
+        v-if="hasPermission(PERMISSIONS.MANAGE_MAP_STAKEHOLDERS)"
         :icon="Plus"
         variant="primary"
         customClass="sm:px-4"

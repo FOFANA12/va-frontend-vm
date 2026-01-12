@@ -60,7 +60,6 @@ export const useSettingsBeneficiaryStore = defineStore('settingsBeneficiary', ()
         try {
           const response = await api.get(endpoints.settings.beneficiary.find(id, mode));
           Object.assign(form.value, response.data.beneficiary);
-          console.log('DATA:', response.data);
 
           return response.data;
         } catch (error) {

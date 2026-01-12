@@ -58,7 +58,6 @@ export const useSettingsBudgetTypeStore = defineStore('settingsBudgetType', () =
     try {
       const response = await api.get(endpoints.settings.budgetType.find(id));
       Object.assign(form.value, response.data.budget_type);
-      console.log('DATA:', response.data);
 
       return response.data;
     } catch (error) {

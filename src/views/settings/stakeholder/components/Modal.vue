@@ -191,7 +191,7 @@ const openEditModal = async (id) => {
   store.resetForm();
 
   try {
-    await Promise.all([loadRequirements(), store.find(id, context.value)]);
+    await store.find(id, context.value);
     isModalOpen.value = true;
   } catch (err) {
     console.error('Failed to open edit modal:', err);

@@ -60,7 +60,6 @@ export const useSettingsStakeholderStore = defineStore('settingsStakeholder', ()
         try {
           const response = await api.get(endpoints.settings.stakeholder.find(id, mode));
           Object.assign(form.value, response.data.stakeholder);
-          console.log('DATA:', response.data);
 
           return response.data;
         } catch (error) {

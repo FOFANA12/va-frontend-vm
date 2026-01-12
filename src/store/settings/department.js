@@ -62,7 +62,6 @@ export const useSettingsDepartmentStore = defineStore('settingsDepartment', () =
     try {
       const response = await api.get(endpoints.settings.department.find(id, mode));
       Object.assign(form.value, response.data.department);
-      console.log('DATA:', response.data);
 
       return response.data;
     } catch (error) {
