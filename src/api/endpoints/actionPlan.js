@@ -8,4 +8,7 @@ export default {
   duplicate: `${base.API}/action-plans/duplicate`,
   update: (id) => `${base.API}/action-plans/${id}`,
   destroy: `${base.API}/action-plans/destroy`,
+
+  import: `${base.API}/imports/action-plans`,
+  exportAll: `${import.meta.env.VITE_API_URL}/action-plans/export/all`,
 };

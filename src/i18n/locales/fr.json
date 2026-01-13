@@ -51,7 +51,9 @@
       "save": "Enregistrer",
       "processing": "En cours...",
       "delete": "Supprimer",
-      "errorRetry": "Réessayer"
+      "errorRetry": "Réessayer",
+      "btnExportAll": "Exporter tout",
+      "btnImport": "Importer"
     },
     "modal": {
       "buttons": {
@@ -1296,6 +1298,16 @@
     "modalTitleDuplicate": "Duplication d'un plan d'action",
     "modalTitleModification": "Modification d'un plan d'action",
     "modalTitleOverview": "Aperçu d'un plan d'action",
+    "import": {
+      "modalTitle": "Importer des plans d'action",
+      "file": "Fichier d'importation",
+      "filePlaceholder": "Sélectionner un fichier Excel ou CSV",
+      "fileRequired": "Veuillez sélectionner un fichier à importer",
+      "updateIfExists": "Mettre à jour les plans d'action existants",
+      "submit": "Importer",
+      "errorsTitle": "Erreurs détectées lors de l'importation",
+      "row": "Ligne"
+    },
     "form": {
       "reference": "Référence",
       "referencePlaceholder": "Ex. : PA-ENV-2025",

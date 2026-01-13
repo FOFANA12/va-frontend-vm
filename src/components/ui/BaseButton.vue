@@ -38,13 +38,15 @@ const variantClasses = computed(() => {
     case 'primary':
       return 'bg-primary-500 text-white hover:bg-primary-600 border border-transparent box-border';
     case 'primary-outline':
-      return 'border border-primary-500 text-primary-600 hover:bg-primary-500 hover:text-white';
+      return 'border border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white';
     case 'danger':
       return 'bg-red-500 text-white hover:bg-red-600 border border-transparent box-border';
     case 'danger-outline':
       return 'border border-red-500 text-red-500 hover:bg-red-500 hover:text-white';
     case 'secondary':
       return 'bg-gray-200 text-gray-800 hover:bg-gray-300 border border-transparent box-border';
+    case 'secondary-outline':
+      return 'border border-gray-400 text-gray-700 hover:bg-gray-100 hover:text-gray-900';
     default:
       return '';
   }

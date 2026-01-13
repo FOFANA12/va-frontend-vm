@@ -136,6 +136,17 @@ export const useActionPlanStore = defineStore('actionPlan', () => {
     }
   };
 
+  const importActionPlan = async (formData) => {
+    try {
+      const { data } = await api.post(endpoints.actionPlan.import, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      return data;
+    } catch (error) {
+      throw error.response?.data;
+    }
+  };
+
   const resetForm = () => {
     form.value.clear();
     form.value.errors.clear();
@@ -176,5 +187,6 @@ export const useActionPlanStore = defineStore('actionPlan', () => {
     requirements,
     resetForm,
     resetServerParams,
+    importActionPlan
   };
 });
