@@ -1,5 +1,5 @@
 <script setup>
-import { Eye, Edit, Trash, FileDown } from 'lucide-vue-next';
+import { Eye, Edit, Trash, FileDown, Network } from 'lucide-vue-next';
 import DropdownTable from '@/components/ui/DropdownTable.vue';
 import { usePermission } from '@/composables/usePermissions';
 import PERMISSIONS from '@/constants/permissions';
@@ -11,6 +11,7 @@ const { t } = useI18n();
 const props = defineProps({
   row: Object,
   onExport: Function,
+  goToOrgChart: Function,
   onView: Function,
   onEdit: Function,
   onDelete: Function,
@@ -50,6 +51,14 @@ const exportOptions = [
         </button>
       </template>
     </DropdownTable>
+
+    <button
+      v-if="hasPermission(PERMISSIONS.READ_STRUCTURES)"
+      @click="goToOrgChart(row.id)"
+      class="text-indigo-600 hover:text-indigo-800"
+    >
+      <Network class="h-4 w-4" />
+    </button>
 
     <button
       v-if="hasPermission(PERMISSIONS.READ_STRUCTURES)"

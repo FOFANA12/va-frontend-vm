@@ -29,7 +29,7 @@
       <Form :isPlanned="isPlanned" />
     </div>
 
-    <!-- Chart -->
+    <!-- Performance chart -->
     <div class="mt-6" v-if="isPlanned">
       <PerformanceLineChart
         v-if="chartLabels.length"
@@ -39,6 +39,11 @@
         :height="400"
       />
     </div>
+
+    <!-- Gantt -->
+    <div class="mt-6">
+      <Gantt class="gantt" :phases="ganttData" />
+    </div>
   </PageStateWrapper>
 </template>
 
@@ -46,6 +51,7 @@
 import { Edit, Plus } from 'lucide-vue-next';
 import Form from './components/form/View.vue';
 import { useDateTimeFormatter } from '@/composables/useDateTimeFormatter';
+import Gantt from './components/Gantt.vue';
 
 import { useActionPlanningStore, useActionStore } from '@/store';
 import { usePageState } from '@/composables/usePageState';
@@ -125,7 +131,49 @@ const chartDatasets = computed(() => {
   return datasets;
 });
 
+const ganttData = computed(() => {
+  const data = [];
+
+  const phases = planningStore.phases || [];
+
+  phases.forEach((phase) => {
+    const phaseId = `phase-${phase.id}`;
+
+    // Phase (parent)
+    data.push({
+      id: phaseId,
+      text: phase.name,
+      start_date: phase.gantt_start_date,
+      end_date: phase.gantt_end_date,
+      open: true,
+      type: 'project',
+      color: '#ed7613',
+    });
+
+    console.log(phase.tasks);
+    (phase.tasks || []).forEach((task) => {
+      data.push({
+        id: `task-${task.id}`,
+        text: task.title,
+        start_date: task.gantt_start_date,
+        end_date: task.gantt_end_date,
+        parent: phaseId,
+        progress: 0,
+        color: '#2a6e49',
+      });
+    });
+  });
+
+  return {
+    data,
+    links: [],
+  };
+});
+
 onMounted(async () => {
   await fetchWithState();
 });
 </script>
+<style>
+
+</style>

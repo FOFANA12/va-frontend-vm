@@ -78,6 +78,8 @@ const { hasPermission } = usePermission();
 
 const { t } = useI18n();
 const route = useRoute();
+const router = useRouter();
+
 const store = useStructureStore();
 const { showConfirm, showSimpleAlerte, showErrorModal } = useSwalAlerte();
 const modal = ref(null);
@@ -104,6 +106,7 @@ const columns = getColumns({
     }
   },
   onView: (id) => openViewModal(id),
+  goToOrgChart: (id) => goToOrgChart(id),
   onEdit: (id) => openEditModal(id),
   onDelete: (ids) => deleteRows(ids),
 });
@@ -126,6 +129,13 @@ const handleSuccess = async (result) => {
 const openCreateModal = () => modal.value.openCreateModal();
 const openEditModal = (id) => modal.value.openEditModal(id);
 const openViewModal = (id) => modal.value.openViewModal(id);
+
+const goToOrgChart = (id) => {
+  router.push({
+    name: 'structure-org-chart',
+    params: { id },
+  });
+};
 
 const deleteRows = async (ids) => {
   const isMultiple = Array.isArray(ids) && ids.length > 1;

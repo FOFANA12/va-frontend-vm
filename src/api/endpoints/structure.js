@@ -7,4 +7,5 @@ export default {
   create: `${base.API}/structures`,
   update: (id) => `${base.API}/structures/${id}`,
   destroy: `${base.API}/structures/destroy`,
+  orgChart: (id) => `${base.API}/structures/${id}/org-chart`,
 };

@@ -5,6 +5,7 @@ import Form from 'vform';
 
 export const useStructureStore = defineStore('structure', () => {
   const structures = ref([]);
+  const orgChart = ref(null);
 
   const form = ref(
     new Form({
@@ -41,7 +42,7 @@ export const useStructureStore = defineStore('structure', () => {
     searchTerm = serverParams.searchTerm,
   } = {}) => {
     structures.value = [];
-    
+
     Object.assign(serverParams, { pageIndex, pageSize, sortBy, sortOrder, searchTerm });
 
     const params = {
@@ -121,6 +122,20 @@ export const useStructureStore = defineStore('structure', () => {
     }
   };
 
+  const getOrgChart = async (structureId) => {
+    orgChart.value = null;
+
+    try {
+      const { data } = await api.get(endpoints.structure.orgChart(structureId));
+      
+      orgChart.value = data;
+      return data;
+    } catch (error) {
+      if (error?.response?.data) throw error.response.data;
+      throw { message: 'Failed to load structure hierarchy.' };
+    }
+  };
+
   const resetForm = () => {
     form.value.clear();
     form.value.errors.clear();
@@ -152,6 +167,7 @@ export const useStructureStore = defineStore('structure', () => {
     form,
     meta,
     serverParams,
+    orgChart,
     getAll,
     find,
     create,
@@ -160,5 +176,6 @@ export const useStructureStore = defineStore('structure', () => {
     requirements,
     resetForm,
     resetServerParams,
+    getOrgChart
   };
 });

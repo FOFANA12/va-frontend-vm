@@ -39,9 +39,6 @@ import MultiSelect from '@/components/ui/MultiSelect.vue';
 import StatusField from '@/components/ui/StatusField.vue';
 
 
-// Store imports
-import { useAuthStore, useLoaderStore } from '@/store';
-
 // Create the Vue application instance
 const app = createApp(App);
 

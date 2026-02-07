@@ -6,6 +6,7 @@ import Form from 'vform';
 export const useActionPlanningStore = defineStore('actionPlanning', () => {
   const frequencyUnits = ref([]);
   const periodProgressValues = ref([]);
+  const phases = reactive([]);
 
   const form = ref(
     new Form({
@@ -22,6 +23,7 @@ export const useActionPlanningStore = defineStore('actionPlanning', () => {
     try {
       const response = await api.get(endpoints.actionPlanning.find(id, mode));
       Object.assign(form.value, response.data.action_planning);
+      Object.assign(phases, response.data.phases);
       return response.data;
     } catch (error) {
       if (error?.response?.data) throw error.response.data;
@@ -74,6 +76,7 @@ export const useActionPlanningStore = defineStore('actionPlanning', () => {
     frequencyUnits,
     periodProgressValues,
     form,
+    phases,
     find,
     update,
     requirements,
