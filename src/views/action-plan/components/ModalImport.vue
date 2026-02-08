@@ -97,7 +97,7 @@
           {{ t('common.modal.buttons.cancel') }}
         </Button>
 
-        <Button variant="primary" :disabled="loading" @click="onSubmit">
+        <Button variant="primary" @click="onSubmit">
           {{ t('actionPlan.import.submit') }}
         </Button>
       </div>
@@ -116,7 +116,6 @@ const emit = defineEmits(['success']);
 const store = useActionPlanStore();
 
 const isModalOpen = ref(false);
-const loading = ref(false);
 const importErrors = ref([]);
 const fileInput = ref(null);
 
@@ -157,8 +156,6 @@ const onSubmit = async () => {
     return;
   }
 
-  loading.value = true;
-
   try {
     const data = new FormData();
     data.append('import_file', form.value.import_file);
@@ -169,8 +166,6 @@ const onSubmit = async () => {
     closeModal();
   } catch (error) {
     importErrors.value = error?.errors || [];
-  } finally {
-    loading.value = false;
   }
 };
 

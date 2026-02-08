@@ -261,6 +261,17 @@ export const useActionStore = defineStore('action', () => {
     }
   };
 
+  const importAction = async (formData) => {
+    try {
+      const { data } = await api.post(endpoints.action.import, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      return data;
+    } catch (error) {
+      throw error.response?.data;
+    }
+  };
+
   const resetForm = () => {
     form.value.clear();
     form.value.errors.clear();
@@ -328,5 +339,6 @@ export const useActionStore = defineStore('action', () => {
     resetServerParams,
     setFilters,
     getFilters,
+    importAction,
   };
 });

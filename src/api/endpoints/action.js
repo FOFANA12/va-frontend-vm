@@ -9,4 +9,6 @@ export default {
   update: (id) => `${base.API}/actions/${id}`,
   destroy: `${base.API}/actions/destroy`,
   getPerformanceReport: (id) => `${base.API}/report-actions/${id}/performance`,
+
+  import: `${base.API}/imports/actions`,
 };

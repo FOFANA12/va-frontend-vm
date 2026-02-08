@@ -4,7 +4,6 @@ export * from './region';
 export * from './projectOwner';
 export * from './delegatedProjectOwner';
 export * from './user';
-export * from './currency';
 export * from './fundingSource';
 export * from './region';
 export * from './projectOwner';

@@ -1460,6 +1460,16 @@
     "btnCreate": "Créer",
     "btnList": "Liste des actions",
     "downloadSelectionMode": "Plus d'information",
+    "import": {
+      "modalTitle": "Importer des actions",
+      "file": "Fichier d’importation",
+      "filePlaceholder": "Sélectionner un fichier Excel ou CSV",
+      "fileRequired": "Veuillez sélectionner un fichier à importer",
+      "updateIfExists": "Mettre à jour les actions existantes",
+      "submit": "Importer",
+      "errorsTitle": "Erreurs détectées lors de l'importation",
+      "row": "Ligne"
+    },
     "form": {
       "reference": "Référence",
       "referencePlaceholder": "Référence",
