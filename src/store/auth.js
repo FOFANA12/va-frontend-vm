@@ -21,6 +21,8 @@ export const useAuthStore = defineStore('auth', () => {
     user.value = newUser;
   };
 
+  const structure = computed(() => user.value?.employee?.structure ?? null);
+
   const resetForm = () => {
     form.value.clear();
     form.value.errors.clear();
@@ -114,6 +116,7 @@ export const useAuthStore = defineStore('auth', () => {
     token,
     form,
     isInitialized,
+    structure,
     hasRole,
     setUser,
     login,

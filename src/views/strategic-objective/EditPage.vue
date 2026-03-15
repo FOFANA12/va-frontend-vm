@@ -36,11 +36,9 @@
     </div>
 
     <div class="mt-6">
-      <Form context="edit" @open-status-modal="openStatusModal" />
+      <Form context="edit" />
     </div>
   </form>
-
-  <StatusModal ref="statusModalRef" @success="handleSuccess" />
 </template>
     
 <script setup>
@@ -49,7 +47,6 @@ import Form from './components/form/Edit.vue';
 
 import { useStrategicObjectiveStore } from '@/store';
 import { useSwalAlerte } from '@/composables/useSwalAlerte';
-import StatusModal from './components/StatusModal.vue';
 
 import { usePermission } from '@/composables/usePermissions';
 import PERMISSIONS from '@/constants/permissions';
@@ -59,16 +56,6 @@ const route = useRoute();
 const store = useStrategicObjectiveStore();
 const { showSimpleAlerte } = useSwalAlerte();
 const form = store.form;
-
-const statusModalRef = ref();
-
-const openStatusModal = (actionId, currentStatus) => {
-  statusModalRef.value?.openStatusModal(actionId, currentStatus);
-};
-
-const handleSuccess = (result) => {
-  showSimpleAlerte({ icon: 'success', text: result.message });
-};
 
 const onSubmit = async () => {
   try {

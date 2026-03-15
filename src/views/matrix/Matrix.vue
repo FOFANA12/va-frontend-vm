@@ -78,7 +78,7 @@
             <div class="w-full bg-white mx-auto rounded-lg mb-4 overflow-hidden">
               <!-- Panel header -->
               <div class="flex items-center justify-between px-4 py-2 border-b bg-white">
-                <h2 class="text-md font-semibold">
+                <h2 class="text-md text-primary-600 font-bold uppercase">
                   {{ t('matrixPeriod.objectives.panelTitle') }}
                 </h2>
 
@@ -94,7 +94,7 @@
 
               <!-- Table -->
               <table class="min-w-full table-auto border-collapse">
-                <thead class="bg-gray-50 text-gray-700">
+                <thead class="bg-gray-50 text-primary-600 font-bold">
                   <tr>
                     <th class="w-[10%] text-left p-2 border">
                       {{ t('matrixPeriod.objectives.table.reference') }}

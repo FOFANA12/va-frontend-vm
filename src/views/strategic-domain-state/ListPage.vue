@@ -25,16 +25,16 @@
       <table class="min-w-full table-auto border-collapse">
         <thead class="bg-white text-gray-700">
           <tr>
-            <th class="w-2/5 px-4 py-1.5 border-b border-gray-300 text-left">
+            <th class="w-2/5 px-4 py-1.5 border-b border-gray-300 text-left text-primary-600 font-bold">
               {{ t('strategicDomainState.table.date') }}
             </th>
-            <th class="w-2/5 px-4 py-1.5 border-b border-gray-300 text-left">
+            <th class="w-2/5 px-4 py-1.5 border-b border-gray-300 text-left text-primary-600 font-bold">
               {{ t('common.table.status.label') }}
             </th>
-            <th class="w-1/5 px-4 py-1.5 border-b border-gray-300 text-left">
+            <th class="w-1/5 px-4 py-1.5 border-b border-gray-300 text-left text-primary-600 font-bold">
               {{ t('common.author') }}
             </th>
-            <th class="px-4 py-1.5 border-b border-gray-300 text-center w-[120px]">
+            <th class="px-4 py-1.5 border-b border-gray-300 text-center w-[120px] text-primary-600 font-bold">
               {{ t('common.table.actions') }}
             </th>
           </tr>

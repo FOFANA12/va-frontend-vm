@@ -7,6 +7,7 @@ import matrixPeriod from './matrixPeriod';
 import strategicStakeholder from './strategicStakeholder';
 import strategicElement from './strategicElement';
 import strategicObjective from './strategicObjective';
+import strategicObjectiveStatus from './strategicObjectiveStatus';
 import strategicObjectiveAlignment from './strategicObjectiveAlignment';
 import actionPlan from './actionPlan';
 import action from './action';
@@ -81,6 +82,7 @@ export const endpoints = {
   matrixPeriod,
   strategicElement,
   strategicObjective,
+  strategicObjectiveStatus,
   strategicObjectiveAlignment,
   actionPlan,
   action,

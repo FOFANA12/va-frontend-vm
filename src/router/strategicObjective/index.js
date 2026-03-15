@@ -11,7 +11,7 @@ export default [
     },
   },
   {
-    path: '/strategic-objectives/create',
+    path: '/strategic-objectives/create/:id?',
     name: 'strategicObjective-create',
     component: () => import('@/views/strategic-objective/CreatePage.vue'),
     meta: {

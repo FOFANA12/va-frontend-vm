@@ -214,19 +214,19 @@
 
         <ul class="divide-y divide-gray-200 bg-white rounded-lg p-4 mb-6">
           <li class="flex justify-between py-1">
-            <span>{{ t('report.budgetToMobilize') }}</span>
+            <span class="text-primary-600 font-bold">{{ t('report.budgetToMobilize') }}</span>
             <span class="format-number text-red-600 font-bold">
               {{ formatCurrency(budgetReport?.budget_to_mobilize, currentCurrencyCode) }}
             </span>
           </li>
           <li class="flex justify-between py-1">
-            <span>{{ t('report.disbursementRate') }}</span>
+            <span class="text-primary-600 font-bold">{{ t('report.disbursementRate') }}</span>
             <span class="font-bold text-green-600 format-number">
               {{ budgetReport?.average_disbursement_rate ?? 0 }} %
             </span>
           </li>
           <li class="flex justify-between py-1">
-            <span>{{ t('report.realizationRate') }}</span>
+            <span class="text-primary-600 font-bold">{{ t('report.realizationRate') }}</span>
             <span
               class="font-bold format-number"
               :class="
@@ -241,12 +241,12 @@
         </ul>
 
         <div class="bg-white border rounded-lg p-4 pt-2">
-          <h3 class="text-md font-semibold mb-2">
+          <h3 class="text-md mb-2 text-primary-600 font-bold">
             {{ t('report.disbursementByType') }}
           </h3>
           <table class="min-w-full border-collapse">
             <thead>
-              <tr class="bg-gray-100 text-left text-sm font-medium text-gray-600">
+              <tr class="bg-gray-100 text-left text-sm text-primary-600 font-bold">
                 <th class="px-4 py-2 border">{{ t('report.budgetType') }}</th>
                 <th class="px-4 py-2 border">{{ t('report.totalDisbursed') }}</th>
                 <th class="px-4 py-2 border">% {{ t('report.disbursement') }}</th>

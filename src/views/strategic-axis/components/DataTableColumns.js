@@ -32,6 +32,11 @@ export function getColumns({ t, onEdit, onDelete, onView }) {
         ]),
     }),
 
+    columnHelper.accessor('reference', {
+      header: () => t('strategicAxis.table.reference'),
+      cell: (info) => info.getValue(),
+    }),
+
     columnHelper.accessor('abbreviation', {
       header: () => t('strategicAxis.table.abbreviation'),
       cell: (info) => info.getValue(),

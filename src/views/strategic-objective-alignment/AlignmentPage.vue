@@ -239,7 +239,7 @@ const {
   hasError,
   errorMessage,
   fetchData: fetchWithState,
-} = usePageState(async () => await objectiveAlignmentStore.getStructures());
+} = usePageState(async () => await objectiveAlignmentStore.getStructures(route.params.id));
 
 const currentStructure = ref(null);
 const localSearch = ref('');

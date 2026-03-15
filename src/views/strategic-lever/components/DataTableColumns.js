@@ -32,10 +32,16 @@ export function getColumns({ t, onEdit, onDelete, onView }) {
         ]),
     }),
 
+    columnHelper.accessor('reference', {
+      header: () => t('strategicLever.table.reference'),
+      cell: (info) => info.getValue(),
+    }),
+
     columnHelper.accessor('abbreviation', {
       header: () => t('strategicLever.table.abbreviation'),
       cell: (info) => info.getValue(),
     }),
+    
     columnHelper.accessor('name', {
       header: () => t('strategicLever.table.name'),
       cell: (info) => info.getValue(),

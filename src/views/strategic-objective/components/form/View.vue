@@ -16,8 +16,6 @@
               :label="t('common.form.status')"
               :placeholder="t('common.form.status')"
               display-key="label"
-              editable
-              @edit="openStatusModal"
             />
           </div>
 
@@ -212,12 +210,6 @@
 <script setup>
 import { useStrategicObjectiveStore } from '@/store';
 const store = useStrategicObjectiveStore();
-
-const emit = defineEmits(['open-status-modal']);
-
-const openStatusModal = () => {
-  emit('open-status-modal', form.id, form.status);
-};
 const form = store.form;
 </script>
   

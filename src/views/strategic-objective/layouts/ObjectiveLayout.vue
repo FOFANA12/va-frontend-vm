@@ -23,6 +23,18 @@
         </Tab>
 
         <Tab
+          v-if="hasPermission(PERMISSIONS.OBJ_ACCESS_STATUS)"
+          :to="{
+            name: isEdit ? 'strategicObjective-edit-status' : 'strategicObjective-show-status',
+            params: { id: route.params.id },
+          }"
+          :icon="Activity"
+          :match-pattern="/^strategicObjective-(edit|show)-status/"
+        >
+          {{ t('strategicObjective.tabs.status') }}
+        </Tab>
+
+        <Tab
           v-if="hasPermission(PERMISSIONS.OBJ_ACCESS_ALIGNMENT)"
           :to="{
             name: isEdit
@@ -76,7 +88,7 @@ import Tab from '@/components/ui/Tab.vue';
 
 import { useStrategicObjectiveStore } from '@/store';
 import { usePageState } from '@/composables/usePageState';
-import { Eye, Paperclip, Puzzle, ScrollTextIcon, SquarePen } from 'lucide-vue-next';
+import { Activity, Eye, Paperclip, Puzzle, ScrollTextIcon, SquarePen } from 'lucide-vue-next';
 
 import { usePermission } from '@/composables/usePermissions';
 import PERMISSIONS from '@/constants/permissions';

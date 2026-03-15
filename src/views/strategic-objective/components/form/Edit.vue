@@ -16,8 +16,6 @@
               :label="t('common.form.status')"
               :placeholder="t('common.form.status')"
               display-key="label"
-              editable
-              @edit="openStatusModal"
             />
           </div>
 
@@ -78,7 +76,7 @@
               name="lead_structure"
               v-model="form.lead_structure"
               :label="t('strategicObjective.form.leadStructure')"
-              :options="store.leadStructures"
+              :options="leadStructuresFiltered"
               :placeholder="t('strategicObjective.form.leadStructurePlaceholder')"
               :error="form.errors.get('lead_structure')"
               :control-class="'px-3 py-2.5'"
@@ -156,7 +154,7 @@
       <div class="card-body p-4">
         <div class="grid grid-cols-12 gap-4">
           <!-- Auteur -->
-          <div class="col-span-12 md:col-span-6 lg:col-span-4" v-if="form.author">
+          <div class="col-span-12 md:col-span-6 lg:col-span-4" v-if="form.author && context !== 'copy'">
             <InputReadonly
               id="author"
               name="author"
@@ -167,7 +165,7 @@
           </div>
 
           <!-- Reference -->
-          <div v-if="form.reference" class="col-span-12 md:col-span-6 lg:col-span-4">
+          <div v-if="form.reference && context !== 'copy'" class="col-span-12 md:col-span-6 lg:col-span-4">
             <InputReadonly
               id="reference"
               name="reference"
@@ -298,8 +296,18 @@ import { useStrategicObjectiveStore } from '@/store';
 const store = useStrategicObjectiveStore();
 const strategicMapsFiltered = ref([]);
 const strategicElementsFiltered = ref([]);
+const leadStructuresFiltered = ref([]);
 
 const selectedStructure = computed(() => store.structures.find((s) => s.uuid === form.structure));
+
+const getDescendantStructureUuids = (uuid) => {
+  const children = store.leadStructures.filter((s) => s.parent_uuid === uuid).map((s) => s.uuid);
+
+  if (!children.length) return [];
+
+  const nested = children.flatMap((child) => getDescendantStructureUuids(child));
+  return [...children, ...nested];
+};
 
 const onChangeStructure = (structureUuid, isInit = false) => {
   if (!isInit) {
@@ -310,10 +318,17 @@ const onChangeStructure = (structureUuid, isInit = false) => {
 
   strategicMapsFiltered.value = [];
   strategicElementsFiltered.value = [];
+  leadStructuresFiltered.value = [];
   if (!structureUuid) return;
 
   strategicMapsFiltered.value = store.strategicMaps.filter(
     (s) => s.structure_uuid === structureUuid
+  );
+
+  const descendants = getDescendantStructureUuids(structureUuid);
+
+  leadStructuresFiltered.value = store.leadStructures.filter(
+    (s) => descendants.includes(s.uuid) && s.uuid !== structureUuid
   );
 
   if (isInit && form.strategic_map) onChangeMap(form.strategic_map, true);
@@ -331,7 +346,6 @@ const onChangeMap = (strategicMapUuid, isInit = false) => {
   );
 };
 
-const emit = defineEmits(['open-status-modal']);
 const props = defineProps({
   context: {
     type: String,
@@ -340,16 +354,12 @@ const props = defineProps({
   },
 });
 
-const openStatusModal = () => {
-  emit('open-status-modal', form.id, form.status);
-};
-
 const form = store.form;
 
 onMounted(async () => {
   await nextTick();
 
-  if (props.context === 'edit') {
+  if (props.context === 'edit' || props.context === 'copy') {
     if (form.structure) onChangeStructure(form.structure, true);
     if (form.strategic_map) onChangeMap(form.strategic_map, true);
   }

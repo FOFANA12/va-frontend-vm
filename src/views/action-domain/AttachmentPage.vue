@@ -2,9 +2,17 @@
 import ListPage from '@/views/attachment/ListPage.vue';
 import PERMISSIONS from '@/constants/permissions';
 
+import { useMaillageRules } from '@/composables/useMaillageRules';
+import { useActionDomainStore } from '@/store';
+
+const store = useActionDomainStore();
+const { canUploadFile, canDeleteFile } = useMaillageRules();
+
 const route = useRoute();
 const attachableType = 'action_domains';
 const attachableId = route.params.id;
+
+const actionDomainStatus = computed(() => store.form?.status);
 </script>
 
 <template>
@@ -15,6 +23,10 @@ const attachableId = route.params.id;
     :permissions="{
       access: PERMISSIONS.ACCESS_ACTION_DOMAINS,
       manage: PERMISSIONS.ACCESS_ACTION_DOMAINS,
+    }"
+    :rules="{
+      canUpload: () => canUploadFile(actionDomainStatus),
+      canDelete: () => canDeleteFile(actionDomainStatus),
     }"
   >
     <template #return-list-btn>

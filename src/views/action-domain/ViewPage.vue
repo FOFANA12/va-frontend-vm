@@ -10,7 +10,7 @@
       </LinkButton>
 
       <LinkButton
-        v-if="hasPermission(PERMISSIONS.UPDATE_ACTION_DOMAIN)"
+        v-if="hasPermission(PERMISSIONS.UPDATE_ACTION_DOMAIN) && !isActionDomainLocked"
         :to="{ name: 'actionDomain-edit', params: { id: route.params.id } }"
         variant="primary"
         class="min-w-[100px]"
@@ -40,13 +40,23 @@
 import { Edit, Plus } from 'lucide-vue-next';
 import Form from './components/form/View.vue';
 import { useAlertStore } from '@/store';
+import { useActionDomainStore } from '@/store';
 
+
+const store = useActionDomainStore();
 const route = useRoute();
 const alertStore = useAlertStore();
 alertStore.resetMessage();
 
+
+import { useMaillageRules } from '@/composables/useMaillageRules';
 import { usePermission } from '@/composables/usePermissions';
 import PERMISSIONS from '@/constants/permissions';
 const { hasPermission } = usePermission();
+const { isLocked } = useMaillageRules();
+
+const actionDomainStatus = computed(() => store.form?.status);
+const isActionDomainLocked = computed(() => isLocked(actionDomainStatus.value));
+
 </script>
       

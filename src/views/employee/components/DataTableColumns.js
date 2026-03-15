@@ -47,6 +47,11 @@ export function getColumns({ t, onEdit, onDelete, onView }) {
       cell: (info) => info.getValue(),
     }),
 
+    columnHelper.accessor('role', {
+      header: () => t('employee.table.role'),
+      cell: (info) => info.getValue() ?? '-',
+    }),
+
     columnHelper.accessor('email', {
       header: () => t('employee.table.email'),
       cell: (info) => info.getValue(),

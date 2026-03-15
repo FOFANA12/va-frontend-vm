@@ -58,6 +58,16 @@ export function getColumns({ t, onEdit, onDelete, onView, onCopy }) {
       cell: (info) => info.getValue(),
     }),
 
+    columnHelper.accessor('strategic_objective', {
+      header: () => t('indicator.table.strategicObjective'),
+      cell: (info) => info.getValue(),
+    }),
+
+    columnHelper.accessor('indicator', {
+      header: () => t('indicator.table.indicator'),
+      cell: (info) => info.getValue(),
+    }),
+
     columnHelper.accessor('lead_structure', {
       header: () => t('indicator.table.leadStructure'),
       cell: (info) => info.getValue(),

@@ -31,6 +31,7 @@ export * from './matrixPeriod';
 export * from './strategicAxis';
 export * from './strategicLever';
 export * from './strategicObjective';
+export * from './strategicObjectiveStatus';
 export * from './strategicObjectiveAlignment';
 export * from './actionPlan';
 export * from './action';

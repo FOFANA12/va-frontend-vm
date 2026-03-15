@@ -2,6 +2,7 @@ import { defineStore } from 'pinia';
 import { endpoints } from '@/api/endpoints';
 import api from '@/api/axios';
 import Form from 'vform';
+import { handleApiError } from '@/utils/apiErrorHandler';
 
 export const useIndicatorStatusStore = defineStore('indicatorStatus', () => {
   const statuses = ref([]);
@@ -26,9 +27,7 @@ export const useIndicatorStatusStore = defineStore('indicatorStatus', () => {
       const response = await api.post(endpoints.indicatorStatus.create(indicatorId), form.value.data());
       return response.data;
     } catch (error) {
-      form.value.errors.set(error.response?.data?.errors || {});
-      if (error?.response?.data) throw error.response.data;
-      throw { message: 'Failed to update indicator status.' };
+      return handleApiError(form.value, error);
     } finally {
       form.value.busy = false;
     }

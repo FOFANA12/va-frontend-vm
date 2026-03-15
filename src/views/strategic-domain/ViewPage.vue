@@ -10,7 +10,7 @@
       </LinkButton>
 
       <LinkButton
-        v-if="hasPermission(PERMISSIONS.UPDATE_STRATEGIC_DOMAIN)"
+        v-if="hasPermission(PERMISSIONS.UPDATE_STRATEGIC_DOMAIN) && !isStrategicDomainStatusLocked"
         :to="{ name: 'strategicDomain-edit', params: { id: route.params.id } }"
         variant="primary"
         class="min-w-[100px]"
@@ -40,13 +40,20 @@
 import { Edit, Plus } from 'lucide-vue-next';
 import Form from './components/form/View.vue';
 import { useAlertStore } from '@/store';
+import { useStrategicDomainStore } from '@/store';
 
+const store = useStrategicDomainStore();
 const route = useRoute();
 const alertStore = useAlertStore();
 alertStore.resetMessage();
 
+import { useMaillageRules } from '@/composables/useMaillageRules';
 import { usePermission } from '@/composables/usePermissions';
 import PERMISSIONS from '@/constants/permissions';
 const { hasPermission } = usePermission();
+const { isLocked } = useMaillageRules();
+
+const strategicDomainStatus = computed(() => store.form?.status);
+const isStrategicDomainStatusLocked = computed(() => isLocked(strategicDomainStatus.value));
 </script>
       

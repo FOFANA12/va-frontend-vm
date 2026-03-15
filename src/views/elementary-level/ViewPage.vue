@@ -10,7 +10,7 @@
       </LinkButton>
 
       <LinkButton
-       v-if="hasPermission(PERMISSIONS.UPDATE_ELEMENTARY_LEVEL)"
+       v-if="hasPermission(PERMISSIONS.UPDATE_ELEMENTARY_LEVEL) && !isElementaryLevelStatusLocked"
         :to="{ name: 'elementaryLevel-edit', params: { id: route.params.id } }"
         variant="primary"
         class="min-w-[100px]"
@@ -40,14 +40,21 @@
 import { Edit, Plus } from 'lucide-vue-next';
 import Form from './components/form/View.vue';
 import { useAlertStore } from '@/store';
+import { useElementaryLevelStore } from '@/store';
 
+const store = useElementaryLevelStore();
 const route = useRoute();
 const alertStore = useAlertStore();
 alertStore.resetMessage();
 
+import { useMaillageRules } from '@/composables/useMaillageRules';
 import { usePermission } from '@/composables/usePermissions';
 import PERMISSIONS from '@/constants/permissions';
 const { hasPermission } = usePermission();
+const { isLocked } = useMaillageRules();
+
+const elementaryLevelStatus = computed(() => store.form?.status);
+const isElementaryLevelStatusLocked = computed(() => isLocked(elementaryLevelStatus.value));
 
 </script>
       

@@ -124,6 +124,7 @@ const { isLoading, hasError, errorMessage, fetchData: fetchWithState } = usePage
 
 const columns = getColumns({
   t,
+  onCopy: (id) => router.push({ name: 'strategicObjective-create', params: { id } }),
   onView: (id) => router.push({ name: 'strategicObjective-show', params: { id } }),
   onEdit: (id) => router.push({ name: 'strategicObjective-edit', params: { id } }),
   onDelete: (ids) => deleteRows(ids),

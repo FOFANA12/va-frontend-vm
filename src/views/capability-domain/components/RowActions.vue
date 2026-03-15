@@ -1,8 +1,10 @@
 <script setup>
 import { Eye, Edit, Trash } from 'lucide-vue-next';
+import { useMaillageRules } from '@/composables/useMaillageRules';
 import { usePermission } from '@/composables/usePermissions';
 import PERMISSIONS from '@/constants/permissions';
 
+const { isLocked } = useMaillageRules();
 const { hasPermission } = usePermission();
 
 const props = defineProps({
@@ -11,6 +13,8 @@ const props = defineProps({
   onEdit: Function,
   onDelete: Function,
 });
+
+const isCapabilityDomainLocked = computed(() => isLocked(props.row.status));
 </script>
 
 <template>
@@ -24,7 +28,7 @@ const props = defineProps({
     </button>
 
     <button
-      v-if="hasPermission(PERMISSIONS.UPDATE_CAPABILITY_DOMAIN)"
+      v-if="hasPermission(PERMISSIONS.UPDATE_CAPABILITY_DOMAIN) && !isCapabilityDomainLocked"
       @click="onEdit?.(row.id)"
       class="text-primary-500 hover:text-primary-800"
     >
@@ -32,7 +36,7 @@ const props = defineProps({
     </button>
 
     <button
-      v-if="hasPermission(PERMISSIONS.DELETE_CAPABILITY_DOMAIN)"
+      v-if="hasPermission(PERMISSIONS.DELETE_CAPABILITY_DOMAIN) && !isCapabilityDomainLocked"
       @click="onDelete?.([row.id])"
       class="text-red-600 hover:text-red-800"
     >

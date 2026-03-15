@@ -183,6 +183,17 @@
             />
           </div>
 
+          <!-- Reference -->
+          <div v-if="form.reference" class="col-span-12 md:col-span-6 lg:col-span-4">
+            <InputReadonly
+              id="reference"
+              name="reference"
+              :label="t('strategicAxis.form.reference')"
+              :placeholder="t('strategicAxis.form.reference')"
+              :modelValue="form.reference"
+            />
+          </div>
+
           <!-- Order -->
           <div class="col-span-12 md:col-span-6 lg:col-span-4">
             <Input

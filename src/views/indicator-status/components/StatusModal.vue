@@ -6,6 +6,17 @@
 
     <template #body>
       <form @submit.prevent="onSubmit" @keydown="form.onKeydown($event)">
+        <!-- Business Error -->
+        <div class="col-span-12">
+          <Alert
+            v-if="form.errors.get('business')"
+            type="danger"
+            :message="form.errors.get('business')"
+            @close="form.errors.set({ business: null })"
+            class="my-2"
+          />
+        </div>
+        
         <div class="grid grid-cols-12 gap-6">
           <div class="col-span-12">
             <SingleSelect

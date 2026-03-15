@@ -1,5 +1,5 @@
 <script setup>
-import { Eye, Edit, Trash } from 'lucide-vue-next';
+import { Eye, Edit, Trash, Copy } from 'lucide-vue-next';
 import { useObjectiveRules } from '@/composables/useObjectiveRules';
 import { usePermission } from '@/composables/usePermissions';
 import PERMISSIONS from '@/constants/permissions';
@@ -12,14 +12,22 @@ const props = defineProps({
   onView: Function,
   onEdit: Function,
   onDelete: Function,
+  onCopy: Function,
 });
 
 const isObjectiveLocked = computed(() => isLocked(props.row.status));
-
 </script>
 
 <template>
   <div class="flex justify-center gap-2">
+    <button
+      v-if="hasPermission(PERMISSIONS.CREATE_STRATEGIC_OBJECTIVE)"
+      @click="onCopy?.(row.id)"
+      class="text-blue-500 hover:text-blue-700"
+    >
+      <Copy class="h-4 w-4" />
+    </button>
+
     <button
       v-if="hasPermission(PERMISSIONS.READ_STRATEGIC_OBJECTIVES)"
       @click="onView?.(row.id)"

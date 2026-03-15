@@ -21,7 +21,7 @@
         >
           <template #default>
             <Save class="w-5 h-5 mr-2" />
-            {{ t('common.buttons.create') }}
+            {{ t('indicatorControl.btnCreate') }}
           </template>
 
           <template #loading>

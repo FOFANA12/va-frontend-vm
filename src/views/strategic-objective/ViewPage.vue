@@ -30,9 +30,8 @@
   </div>
 
   <div class="mt-6">
-    <Form @open-status-modal="openStatusModal" />
+    <Form />
   </div>
-  <StatusModal ref="statusModalRef" @success="handleSuccess" />
 </template>
       
   <script setup>
@@ -40,7 +39,6 @@ import { useStrategicObjectiveStore } from '@/store';
 import { Edit, Plus } from 'lucide-vue-next';
 import Form from './components/form/View.vue';
 import { useSwalAlerte } from '@/composables/useSwalAlerte';
-import StatusModal from './components/StatusModal.vue';
 import { useObjectiveRules } from '@/composables/useObjectiveRules';
 import { usePermission } from '@/composables/usePermissions';
 import PERMISSIONS from '@/constants/permissions';
@@ -54,13 +52,8 @@ const objectiveStatus = computed(() => objective.value?.status);
 
 const isObjectiveLocked = computed(() => isLocked(objectiveStatus.value));
 
-const statusModalRef = ref();
 const route = useRoute();
 const { showSimpleAlerte } = useSwalAlerte();
-
-const openStatusModal = (objectiveId, currentStatus) => {
-  statusModalRef.value?.openStatusModal(objectiveId, currentStatus);
-};
 
 const handleSuccess = (result) => {
   showSimpleAlerte({ icon: 'success', text: result.message });

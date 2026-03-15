@@ -369,6 +369,7 @@
       "name": "Nom et prénom",
       "structure": "Structure",
       "jobTitle": "Poste",
+      "role": "Rôle",
       "email": "Email",
       "phone": "Téléphone"
     }
@@ -1102,6 +1103,8 @@
     "btnAdd": "Nouveau levier stratégique",
     "btnList": "Liste des leviers stratégiques",
     "form": {
+      "reference": "Référence",
+      "referencePlaceholder": "Référence générée automatiquement",
       "structure": "Structure concernée",
       "structurePlaceholder": "Sélectionner une structure",
       "strategicMap": "Carte stratégique",
@@ -1116,6 +1119,7 @@
       "descriptionPlaceholder": "Ex. : Piloter la transformation institutionnelle et renforcer la performance publique"
     },
     "table": {
+      "reference": "Référence",
       "structure": "Structure concernée",
       "strategicMap": "Carte stratégique",
       "order": "Ordre",
@@ -1151,6 +1155,8 @@
     "btnAdd": "Nouvel axe stratégique",
     "btnList": "Liste des axes stratégiques",
     "form": {
+      "reference": "Référence",
+      "referencePlaceholder": "Référence générée automatiquement",
       "parentStructure": "Structure",
       "parentStructurePlaceholder": "Sélectionner une structure",
       "parentMap": "Carte stratégique",
@@ -1171,6 +1177,7 @@
       "descriptionPlaceholder": "Ex. : Développer une culture de l'innovation et encourager la R&D"
     },
     "table": {
+      "reference": "Référence",
       "structure": "Structure concernée",
       "strategicMap": "Carte stratégique",
       "order": "Ordre",
@@ -1221,7 +1228,8 @@
       "detail": "Détails de l'objectif",
       "alignment": "Alignement",
       "decision": "Décisions",
-      "attachment": "Fichiers"
+      "attachment": "Fichiers",
+      "status": "Statut"
     },
     "filter": {
       "nature": "Nature",
@@ -1291,6 +1299,13 @@
       "riskLevel": "Niveau de risque",
       "leadStructure": "Structure pilote",
       "structure": "Structure concernée"
+    }
+  },
+  "strategicObjectiveStatus": {
+    "btnAdd": "Nouveau statut",
+    "table": {
+      "noData": "Pas de données",
+      "date": "Date"
     }
   },
   "actionPlan": {
@@ -1390,7 +1405,7 @@
       "stakeholderInformation": "Parties prenante",
       "fundingSourcesInformation": "Sources de financement",
       "statusDetail": "Détails du statut",
-      "responsible": "Structure Responsable & Responsable",
+      "responsible": "Structure pilote & Responsable",
       "level4": "Informations supplémentaires"
     },
     "filter": {
@@ -1483,8 +1498,8 @@
       "generateDocumentTypePlaceholder": "Sélectionnez un type de plan",
       "structure": "Structure concernée",
       "structurePlaceholder": "Sélectionnez la structure concernée",
-      "responsibleStructure": "Structure responsable",
-      "responsibleStructurePlaceholder": "Sélectionnez la structure responsable",
+      "responsibleStructure": "Structure pilote",
+      "responsibleStructurePlaceholder": "Sélectionnez la structure pilote",
       "responsible": "Responsable",
       "responsiblePlaceholder": "Sélectionnez le responsable",
       "actionPlan": "Plan d'action",
@@ -1986,7 +2001,9 @@
       "chartType": "Type de graphique",
       "initialValue": "Valeur initiale",
       "finalTargetValue": "Valeur cible finale",
-      "achievedValue": "Valeur atteinte"
+      "achievedValue": "Valeur atteinte",
+      "strategicObjective": "Nom de l'objectif",
+      "indicator": "Nom de l'indicateur"
     }
   },
   "indicatorStatus": {
@@ -2037,7 +2054,7 @@
     "notInProgress": "Désolé, cet indicateur n'est pas encore en réalisation.",
     "noMoreMilestones": "Tous les jalons de cet indicateur ont déjà été contrôlés.",
     "btnAdd": "Faire un contrôle",
-    "btnCreate": "Créer",
+    "btnCreate": "Contrôler",
     "btnList": "Liste des contrôles",
     "form": {
       "controlDate": "Date du contrôle",

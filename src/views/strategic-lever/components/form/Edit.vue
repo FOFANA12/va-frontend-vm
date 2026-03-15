@@ -67,6 +67,17 @@
             />
           </div>
 
+          <!-- Reference -->
+          <div v-if="form.reference" class="col-span-12 md:col-span-6 lg:col-span-4">
+            <InputReadonly
+              id="reference"
+              name="reference"
+              :label="t('strategicLever.form.reference')"
+              :placeholder="t('strategicLever.form.reference')"
+              :modelValue="form.reference"
+            />
+          </div>
+
           <!-- Order -->
           <div class="col-span-12 md:col-span-6 lg:col-span-4">
             <Input
@@ -110,7 +121,7 @@
           </div>
 
           <!-- Status -->
-          <div class="col-span-12 flex items-center">
+          <div class="col-span-12 md:col-span-6 lg:col-span-4 flex items-center">
             <input
               id="status"
               type="checkbox"

@@ -1,6 +1,7 @@
 import { objectiveDecisionRoutes } from './decision';
 import { objectiveAlignmentRoutes } from './alignment';
 import { ObjectiveAttachmentRoutes } from './attachment';
+import { strategicObjectiveStatusRoutes } from './status';
 
 export default [
   {
@@ -16,6 +17,7 @@ export default [
           title: 'strategicObjective.edit.pageTitle',
         },
       },
+      ...strategicObjectiveStatusRoutes('edit'),
       ...objectiveAlignmentRoutes('edit'),
       ...objectiveDecisionRoutes('edit'),
       ...ObjectiveAttachmentRoutes('edit'),
@@ -34,6 +36,7 @@ export default [
           title: 'strategicObjective.view.pageTitle',
         },
       },
+      ...strategicObjectiveStatusRoutes('show'),
       ...objectiveAlignmentRoutes('show'),
       ...objectiveDecisionRoutes('show'),
       ...ObjectiveAttachmentRoutes('show'),

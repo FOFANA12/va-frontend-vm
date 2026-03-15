@@ -368,8 +368,9 @@
 </template>
   
   <script setup>
-import { useIndicatorStore } from '@/store';
+import { useIndicatorStore, useAuthStore } from '@/store';
 
+const authStore = useAuthStore();
 const store = useIndicatorStore();
 const props = defineProps({
   context: {

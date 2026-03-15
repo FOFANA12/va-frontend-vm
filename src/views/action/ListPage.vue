@@ -13,7 +13,7 @@
       <div class="flex justify-end mt-4 mb-4 gap-4">
         <Button
           v-if="hasPermission(PERMISSIONS.CREATE_ACTION)"
-          :icon="Upload"
+          :icon="Download"
           variant="secondary-outline"
           customClass="sm:px-4"
           @click="openImportModal"
@@ -72,7 +72,7 @@
 </template>
   
   <script setup>
-import { Plus, Trash, Upload } from 'lucide-vue-next';
+import { Plus, Trash, Download } from 'lucide-vue-next';
 
 import { useActionStore } from '@/store';
 import { usePageState } from '@/composables/usePageState';

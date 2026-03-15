@@ -38,7 +38,7 @@
         </div>
 
         <div class="mt-6">
-          <Form />
+          <Form :context="route.params.id ? 'copy' : 'create'" />
         </div>
       </form>
     </PageStateWrapper>
@@ -55,6 +55,7 @@ import { usePageState } from '@/composables/usePageState';
 import PageStateWrapper from '@/components/layout/PageStateWrapper.vue';
 
 const router = useRouter();
+const route = useRoute();
 const store = useStrategicObjectiveStore();
 const { showSimpleAlerte } = useSwalAlerte();
 const form = store.form;
@@ -76,7 +77,13 @@ const {
   hasError,
   errorMessage,
   fetchData: fetchWithState,
-} = usePageState(async () => await store.requirements());
+} = usePageState(async () => {
+  if (route.params.id) {
+    await Promise.all([store.requirements(), store.find(route.params.id, 'copy')]);
+  } else {
+    await store.requirements();
+  }
+});
 
 const onSubmit = async () => {
   try {

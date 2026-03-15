@@ -2,9 +2,17 @@
 import ListPage from '@/views/attachment/ListPage.vue';
 import PERMISSIONS from '@/constants/permissions';
 
+import { useMaillageRules } from '@/composables/useMaillageRules';
+import { useStrategicDomainStore } from '@/store';
+
+const store = useStrategicDomainStore();
+const { canUploadFile, canDeleteFile } = useMaillageRules();
+
 const route = useRoute();
 const attachableType = 'strategic_domains';
 const attachableId = route.params.id;
+
+const strategicDomainStatus = computed(() => store.form?.status);
 </script>
 
 <template>
@@ -12,9 +20,13 @@ const attachableId = route.params.id;
     v-if="attachableId && attachableType"
     :attachable-type="attachableType"
     :attachable-id="attachableId"
-      :permissions="{
+    :permissions="{
       access: PERMISSIONS.ACCESS_STRATEGIC_DOMAINS,
       manage: PERMISSIONS.ACCESS_STRATEGIC_DOMAINS,
+    }"
+    :rules="{
+      canUpload: () => canUploadFile(strategicDomainStatus),
+      canDelete: () => canDeleteFile(strategicDomainStatus),
     }"
   >
     <template #return-list-btn>

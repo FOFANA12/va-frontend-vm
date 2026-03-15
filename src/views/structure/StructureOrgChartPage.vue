@@ -41,7 +41,13 @@
             :node-draggable="false"
             :clone-node-drag="false"
             :pan="false"
-          />
+          >
+            <template #default="{ node }">
+              <div class="custom-tree-node" :class="getNodeClass(node)">
+                <div class="node-label">{{ node.label }}</div>
+              </div>
+            </template>
+          </Vue3TreeOrg>
         </div>
       </div>
     </PageStateWrapper>
@@ -84,12 +90,19 @@ const goBack = () => {
   router.push({ name: 'structures' });
 };
 
-const typeColors = {
-  STATE: 'bg-blue-600 text-white',
-  STRATEGIC: 'bg-green-600 text-white',
-  OPERATIONAL: 'bg-orange-500 text-white',
-  VIRTUAL: 'bg-gray-400 text-white',
-}
+const getNodeClass = (node) => {
+  if (!node) return '';
+
+  const data = node.$$data || node;
+
+  const classes = ['node-default'];
+
+  if (String(data.id) === String(route.params.id)) {
+    classes.push('node-target');
+  }
+
+  return classes.join(' ');
+};
 
 onMounted(async () => {
   await fetchWithState();
@@ -106,5 +119,17 @@ onMounted(async () => {
 .org-tree {
   margin: auto;
   pointer-events: auto;
+}
+.custom-tree-node {
+  padding: 13px 14px;
+  border-radius: 10px;
+  min-width: 150px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.node-target {
+  background-color: #ed7613;
+  color: white;
 }
 </style>

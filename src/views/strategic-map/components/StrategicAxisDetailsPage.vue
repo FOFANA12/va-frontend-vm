@@ -90,7 +90,7 @@ const handleSuccess = async (result) => {
 
 const openCreateModal = () => modal.value.openCreateModal();
 const openEditModal = (id) => modal.value.openEditModal(id);
-const openViewModal = (id) => modal.value.openViewModal(id);
+// const openViewModal = (id) => modal.value.openViewModal(id);
 
 const deleteAxis = async (id) => {
   const confirm = await showConfirm({

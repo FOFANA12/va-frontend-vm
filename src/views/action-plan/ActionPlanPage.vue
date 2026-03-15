@@ -10,7 +10,7 @@
       <!-- Action buttons -->
       <div class="flex justify-end mt-4 mb-4 gap-4">
         <Button
-          :icon="Download"
+          :icon="Upload"
           variant="secondary-outline"
           customClass="sm:px-4"
           @click="exportExcel"
@@ -20,7 +20,7 @@
 
         <Button
           v-if="hasPermission(PERMISSIONS.CREATE_ACTION_PLAN)"
-          :icon="Upload"
+          :icon="Download"
           variant="secondary-outline"
           customClass="sm:px-4"
           @click="openImportModal"

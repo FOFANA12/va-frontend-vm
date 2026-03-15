@@ -3,7 +3,7 @@
     <div class="w-full mx-auto bg-white rounded-lg">
       <div class="card-body p-4">
         <div class="grid grid-cols-12 gap-4">
-          <!-- Auteur -->
+          <!-- Auteur
           <div class="col-span-12 md:col-span-6 lg:col-span-4" v-if="form.author">
             <InputReadonly
               id="author"
@@ -12,7 +12,7 @@
               :placeholder="t('common.form.author')"
               :model-value="form.author"
             />
-          </div>
+          </div> -->
 
           <!-- Structure -->
           <div class="col-span-12 md:col-span-6 lg:col-span-4">
@@ -37,7 +37,7 @@
           </div>
 
           <!-- Start Date -->
-          <div class="col-span-12 md:col-span-6 lg:col-span-4">
+          <div class="col-span-12 md:col-span-3 lg:col-span-2">
             <InputReadonly
               id="start_date"
               name="start_date"
@@ -48,7 +48,7 @@
           </div>
 
           <!-- End Date -->
-          <div class="col-span-12 md:col-span-6 lg:col-span-4">
+          <div class="col-span-12 md:col-span-3 lg:col-span-2">
             <InputReadonly
               id="end_date"
               name="end_date"
@@ -59,7 +59,7 @@
           </div>
 
           <!-- Description -->
-          <div class="col-span-12 md:col-span-6 lg:col-span-4">
+          <div class="col-span-12 md:col-span-12 lg:col-span-12">
             <TextareaReadonly
               id="description"
               name="description"
