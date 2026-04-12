@@ -175,7 +175,7 @@
 
             <div class="w-full bg-white mx-auto rounded-lg mb-4 overflow-hidden">
               <div class="flex items-center justify-between px-4 py-2 border-b bg-white">
-                <h2 class="text-md font-semibold">
+                <h2 class="text-md text-primary-600 font-bold">
                   {{ t('actionPhase.tasks.panelTitle') }}
                 </h2>
 
@@ -192,7 +192,7 @@
               <hr class="border-t border-gray-200 w-full mb-0" />
 
               <table class="min-w-full table-auto border-collapse">
-                <thead class="bg-gray-50 text-gray-700 font-semibold">
+                <thead class="bg-gray-50 text-primary-600 font-bold">
                   <tr>
                     <th class="w-[25%] px-4 py-2 border-b border-gray-300 text-left">
                       {{ t('actionPhase.tasks.table.title') }}

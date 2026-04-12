@@ -9,9 +9,10 @@ export function useActionRules() {
 
   const isClosed = (status) => normalizeStatus(status) === 'closed';
   const isStopped = (status) => normalizeStatus(status) === 'stopped';
+
   const isLocked = (status) => {
     const code = normalizeStatus(status);
-    return code === 'closed' || code === 'stopped';
+    return code === 'closed' || code === 'stopped' || code === 'in_progress';
   };
 
   // -------------------------------------------------------------------
@@ -54,7 +55,10 @@ export function useActionRules() {
   // 🔵 ALIGNEMENT
   // - autorisé si NON closed et NON stopped
   // ---------------------------------------------------------
-  const canManageAlignment = (status) => !isLocked(status);;
+  const canManageAlignment = (status) => {
+    const code = normalizeStatus(status);
+    return code !== 'closed' || code !== 'stopped';
+  };
 
   return {
     normalizeStatus,
@@ -69,6 +73,6 @@ export function useActionRules() {
     canPlanned,
     canCreateControl,
     canManageControl,
-    canManageAlignment
+    canManageAlignment,
   };
 }

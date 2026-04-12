@@ -417,7 +417,7 @@
       "registerNumberPlaceholder": "Entrez le registre du commerce",
       "establishmentYear": "Année de création",
       "establishmentYearPlaceholder": "Entrez l'année de création",
-      "capital": "capital",
+      "capital": "Capital",
       "capitalPlaceholder": "Entrez le capital",
       "annualTurnover": "Chiffre d'affaires",
       "annualTurnoverPlaceholder": "Entrez le chiffre d'affaires",
@@ -1298,7 +1298,8 @@
       "priority": "Priorité",
       "riskLevel": "Niveau de risque",
       "leadStructure": "Structure pilote",
-      "structure": "Structure concernée"
+      "structure": "Structure concernée",
+      "strategicMap": "Carte stratégique"
     }
   },
   "strategicObjectiveStatus": {
@@ -1399,11 +1400,11 @@
   "action": {
     "sections": {
       "basicInformation": "Informations générales",
-      "locationAndContext": "Zone géographique et contexte",
+      "locationAndContext": "Zone géographique",
       "descriptiveCharacteristics": "Caractéristiques descriptives",
       "beneficiaryInformation": "Bénéficiaires",
       "stakeholderInformation": "Parties prenante",
-      "fundingSourcesInformation": "Sources de financement",
+      "fundingSourcesInformation": "Budget prévisionnel et sources de financement",
       "statusDetail": "Détails du statut",
       "responsible": "Structure pilote & Responsable",
       "level4": "Informations supplémentaires"

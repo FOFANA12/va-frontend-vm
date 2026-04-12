@@ -63,7 +63,7 @@
 
     <!-- Status Objective -->
     <div class="col-span-1 md:col-span-2 bg-white rounded-lg p-4 mt-6">
-      <h3 class="text-base font-semibold text-gray-700 mb-4">
+      <h3 class="text-base text-primary-600 font-bold mb-4">
         {{ t('dashboard.objectivesStatusDistribution') }}
       </h3>
 
@@ -98,7 +98,7 @@
 
     <!-- State Objective -->
     <div class="col-span-1 md:col-span-2 bg-white rounded-lg p-4 mt-6">
-      <h3 class="text-base font-semibold text-gray-700 mb-4">
+      <h3 class="text-base text-primary-600 font-bold mb-4">
         {{ t('dashboard.objectivesStateDistribution') }}
       </h3>
 
@@ -133,7 +133,7 @@
 
     <!-- Indicators Status Distribution -->
     <div class="col-span-1 md:col-span-2 bg-white rounded-lg p-4 mt-6">
-      <h3 class="text-base font-semibold text-gray-700 mb-4">
+      <h3 class="text-base text-primary-600 font-bold mb-4">
         {{ t('dashboard.indicatorsStatusDistribution') }}
       </h3>
 
@@ -166,7 +166,7 @@
 
     <!-- Indicators State Distribution -->
     <div class="col-span-1 md:col-span-2 bg-white rounded-lg p-4 mt-6">
-      <h3 class="text-base font-semibold text-gray-700 mb-4">
+      <h3 class="text-base text-primary-600 font-bold mb-4">
         {{ t('dashboard.indicatorsStateDistribution') }}
       </h3>
 
@@ -199,7 +199,7 @@
 
     <!-- Indicators Categories -->
     <div class="col-span-1 md:col-span-2 bg-white rounded-lg p-4 mt-6">
-      <h3 class="text-base font-semibold text-gray-700 mb-4">
+      <h3 class="text-base text-primary-600 font-bold mb-4">
         {{ t('dashboard.indicatorCategories') }}
       </h3>
 

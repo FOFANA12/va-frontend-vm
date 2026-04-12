@@ -52,6 +52,11 @@ export function getColumns({ t, onEdit, onDelete, onView, onCopy }) {
       cell: (info) => info.getValue(),
     }),
 
+    columnHelper.accessor('strategic_map', {
+      header: () => t('strategicObjective.table.strategicMap'),
+      cell: (info) => info.getValue(),
+    }),
+   
     columnHelper.accessor('structure', {
       header: () => t('strategicObjective.table.structure'),
       cell: (info) => info.getValue(),

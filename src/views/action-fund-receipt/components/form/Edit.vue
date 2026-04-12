@@ -2,7 +2,7 @@
   <div class="card mt-4">
     <div class="flex justify-end mb-4">
       <a
-        href="https://www.bcm.mr/cours-de-change.html"
+        href="https://www.bcm.mr/money-rate-table"
         target="_blank"
         rel="noopener noreferrer"
         class="border border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white text-sm px-3 py-2 rounded-lg transition-all inline-flex items-center gap-1"

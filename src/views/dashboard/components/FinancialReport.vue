@@ -54,7 +54,7 @@
 
     <!-- DÉCAISSEMENT PAR TYPE DE BUDGET -->
     <div class="col-span-1 md:col-span-2 bg-white rounded-lg p-4 mt-6">
-      <h3 class="text-base font-semibold text-gray-700 mb-4">
+      <h3 class="text-base text-primary-600 font-bold mb-4">
         {{ t('dashboard.disbursementByBudgetTypes') }}
       </h3>
 
@@ -84,7 +84,7 @@
 
     <!-- DÉCAISSEMENT PAR TYPE DE DÉPENSE -->
     <div class="col-span-1 md:col-span-2 bg-white rounded-lg p-4 mt-6">
-      <h3 class="text-base font-semibold text-gray-700 mb-4">
+      <h3 class="text-base text-primary-600 font-bold mb-4">
         {{ t('dashboard.disbursementByExpenseTypes') }}
       </h3>
 
