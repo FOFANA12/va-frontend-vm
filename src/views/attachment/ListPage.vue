@@ -142,16 +142,21 @@ const {
 
 const { isLoading, hasError, errorMessage, fetchData: fetchWithState } = usePageState(fetchData);
 
-const columns = getColumns({
-  t,
-  onView: (id) => openViewModal(id),
-  onDelete: (ids) => deleteRows(ids),
-  attachableType: props.attachableType,
-  canAccess: canAccess.value,
-  canDelete: canDelete.value,
-});
+const columns = computed(() =>
+  getColumns({
+    t,
+    onView: (id) => openViewModal(id),
+    onDelete: (ids) => deleteRows(ids),
+    attachableType: props.attachableType,
+    canAccess: canAccess.value,
+    canDelete: canDelete.value,
+  })
+);
 
-const openUploadModal = () => uploadModal.value.openModal(props.attachableType, props.attachableId);
+const openUploadModal = () => {
+  if (!canUpload.value) return;
+  uploadModal.value.openModal(props.attachableType, props.attachableId);
+};
 const openViewModal = (id) => viewModal.value.openModal(id);
 
 const handleSuccess = async (result) => {

@@ -108,10 +108,10 @@
         <tbody>
           <tr v-for="(period, index) in form.periods" :key="index" class="hover:bg-gray-50">
             <td class="p-2 border truncate">
-              {{ formatDate(period.start_date) }}
+              {{ period.start_date }}
             </td>
             <td class="p-2 border truncate">
-              {{ formatDate(period.end_date) }}
+              {{ period.end_date }}
             </td>
             <td class="p-2 border">
               {{ `${Number(period.target_value)}  ${form.unit}` }}
@@ -134,8 +134,6 @@
 
 <script setup>
 import { useIndicatorPlanningStore } from '@/store';
-import { useDateTimeFormatter } from '@/composables/useDateTimeFormatter';
-const { formatDate } = useDateTimeFormatter();
 const { t } = useI18n();
 
 const indicatorPlanningStore = useIndicatorPlanningStore();

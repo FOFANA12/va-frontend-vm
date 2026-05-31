@@ -10,6 +10,7 @@ const props = defineProps({
 
 const showMenu = ref(false);
 const menuRef = ref(null);
+const menuPanelRef = ref(null);
 const buttonRef = ref(null);
 const menuPosition = ref({ top: 0, left: 0 });
 
@@ -29,14 +30,27 @@ const toggleMenu = async () => {
 };
 
 const updateMenuPosition = () => {
-  if (buttonRef.value) {
-    const rect = buttonRef.value.getBoundingClientRect();
-    const menuWidth = typeof props.width === 'number' ? props.width : 250;
-    menuPosition.value = {
-      top: rect.bottom + window.scrollY + 4,
-      left: rect.left + window.scrollX - menuWidth + rect.width,
-    };
-  }
+  if (!buttonRef.value) return;
+
+  const rect = buttonRef.value.getBoundingClientRect();
+  const menuWidth = menuPanelRef.value?.offsetWidth ?? (typeof props.width === 'number' ? props.width : 256);
+  const menuHeight = menuPanelRef.value?.offsetHeight ?? 0;
+  const gap = 4;
+  const viewportPadding = 8;
+
+  const openAbove = menuHeight > 0 && rect.bottom + gap + menuHeight > window.innerHeight - viewportPadding;
+  const top = openAbove
+    ? rect.top - menuHeight - gap
+    : rect.bottom + gap;
+  const left = rect.right - menuWidth;
+
+  menuPosition.value = {
+    top: Math.max(viewportPadding, top),
+    left: Math.min(
+      Math.max(viewportPadding, left),
+      window.innerWidth - menuWidth - viewportPadding
+    ),
+  };
 };
 
 const closeMenu = () => (showMenu.value = false);
@@ -45,6 +59,7 @@ const handleClickOutside = (event) => {
   if (
     menuRef.value &&
     !menuRef.value.contains(event.target) &&
+    (!menuPanelRef.value || !menuPanelRef.value.contains(event.target)) &&
     buttonRef.value &&
     !buttonRef.value.contains(event.target)
   ) {
@@ -78,6 +93,7 @@ onUnmounted(() => {
     <Teleport to="body">
       <div
         v-if="showMenu"
+        ref="menuPanelRef"
         class="fixed bg-white border border-gray-200 rounded-lg z-[9999]"
         :class="typeof width === 'string' ? width : ''"
         :style="{

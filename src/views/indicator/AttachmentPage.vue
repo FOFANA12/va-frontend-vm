@@ -12,8 +12,8 @@ const { canUploadFile, canDeleteFile } = useIndicatorRules();
 
 const attachableType = 'indicators';
 const attachableId = route.params.id;
-
 const indicatorStatus = computed(() => indicatorStore.form?.status);
+
 </script>
 
 <template>

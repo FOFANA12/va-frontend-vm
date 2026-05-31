@@ -22,7 +22,7 @@
           </LinkButton>
 
           <LinkButton
-            v-if="hasPermission(PERMISSIONS.UPDATE_FUND_DISBURSEMENT)"
+            v-if="hasPermission(PERMISSIONS.UPDATE_FUND_DISBURSEMENT) && canManage"
             :to="{ name: 'action-fund-disbursement-edit', params: { id: route.params.id } }"
             variant="primary"
             class="min-w-[100px]"
@@ -66,6 +66,7 @@ const route = useRoute();
 const store = useActionFundDisbursementStore();
 const form = store.form;
 store.resetForm();
+const canManage = computed(() => form.action?.status?.code === 'in_progress');
 
 const breadcrumbs = [
   { title: 'sidebar.dashboard', disabled: false, to: '/' },

@@ -47,13 +47,14 @@
 import { Eye, Save } from 'lucide-vue-next';
 import Form from './components/form/Edit.vue';
 
-import { useIndicatorPlanningStore, useAlertStore } from '@/store';
+import { useIndicatorPlanningStore, useIndicatorStore, useAlertStore } from '@/store';
 import { useSwalAlerte } from '@/composables/useSwalAlerte';
 import { usePageState } from '@/composables/usePageState';
 import PageStateWrapper from '@/components/layout/PageStateWrapper.vue';
 
 const route = useRoute();
 const store = useIndicatorPlanningStore();
+const indicatorStore = useIndicatorStore();
 const alertStore = useAlertStore();
 const { showSimpleAlerte } = useSwalAlerte();
 const form = store.form;
@@ -86,7 +87,7 @@ const onSubmit = async () => {
 
   try {
     const result = await store.update(route.params.id);
-    store.form.is_planned = true;
+    indicatorStore.form.is_planned = true;
     showSimpleAlerte({ icon: 'success', text: result.message });
   } catch (error) {
     const errors = error.errors || {};

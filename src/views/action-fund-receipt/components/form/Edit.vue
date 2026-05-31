@@ -45,7 +45,7 @@
               :placeholder="t('actionFundReceipt.form.actionPlaceholder')"
               :error="form.errors.get('action')"
               value-key="uuid"
-              label-key="name"
+              label-key="label"
               filterable
               clearable
               required
@@ -56,7 +56,7 @@
               name="action"
               :label="t('actionFundReceipt.form.action')"
               :placeholder="t('actionFundReceipt.form.actionPlaceholder')"
-              :model-value="form.action?.reference"
+              :model-value="actionLabel"
             />
           </div>
 
@@ -190,6 +190,15 @@ const form = store.form;
 
 const { formatCurrency } = useCurrencyFormatter();
 const { formatNumber } = useThousandSeparator();
+
+const actionLabel = computed(() => {
+  if (!form.action) return '';
+  if (form.action.reference && form.action.name) {
+    return `${form.action.reference} - ${form.action.name}`;
+  }
+
+  return form.action.reference || form.action.name || '';
+});
 
 const actionCurrencyCode = computed(() => {
   if (props.context === 'edit') {

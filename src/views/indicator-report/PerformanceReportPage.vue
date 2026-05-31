@@ -344,40 +344,6 @@
               </p>
             </div>
           </div>
-
-          <!-- Écart de durée -->
-          <div
-            class="group relative overflow-hidden bg-gradient-to-br from-amber-50 to-amber-100 border border-amber-200 rounded-xl p-4 transition-all duration-300 hover:-translate-y-0.5"
-          >
-            <div
-              class="absolute inset-0 bg-gradient-to-br from-amber-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            ></div>
-            <div class="relative">
-              <div class="flex items-center gap-2 mb-2">
-                <div class="p-1.5 bg-amber-200 rounded-lg">
-                  <svg
-                    class="w-4 h-4 text-amber-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"
-                    ></path>
-                  </svg>
-                </div>
-                <p class="text-xs font-semibold text-amber-700 uppercase tracking-wider">
-                  {{ t('report.delay.durationVariance') }}
-                </p>
-              </div>
-              <p class="text-lg font-bold text-amber-900">
-                {{ delayReport?.duration_variance_days ?? '–' }}
-              </p>
-            </div>
-          </div>
         </div>
       </div>
     </div>

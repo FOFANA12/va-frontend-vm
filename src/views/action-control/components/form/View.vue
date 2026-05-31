@@ -113,7 +113,7 @@
             {{ controPhase.phase.end_date }}
           </td>
 
-          <td class="p-2 border text-right">{{ controPhase.weight }} %</td>
+          <td class="p-2 border text-right">{{ controPhase.weight }}</td>
           <td class="p-2 border text-right">{{ controPhase.progress_percent }} %</td>
         </tr>
 

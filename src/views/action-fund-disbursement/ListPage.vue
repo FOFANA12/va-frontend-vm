@@ -15,7 +15,7 @@
       <!-- Action buttons -->
       <div class="flex justify-end mt-4 mb-4 gap-4">
         <Button
-          v-if="hasPermission(PERMISSIONS.DELETE_FUND_DISBURSEMENT) && selectedRows.length > 0"
+          v-if="hasPermission(PERMISSIONS.DELETE_FUND_DISBURSEMENT) && selectedRows.length > 0 && selectedRowsCanBeDeleted"
           :icon="Trash"
           variant="danger-outline"
           customClass="sm:px-4"
@@ -125,6 +125,17 @@ const {
 } = useDatatable(store.getAll, { id: 'id', desc: true }, store);
 
 const { isLoading, hasError, errorMessage, fetchData: fetchWithState } = usePageState(fetchData);
+const isActionInProgress = (row) => row?.action?.status?.code === 'in_progress';
+const selectedDisbursementRows = computed(() =>
+  store.actionFundDisbursements.filter((disbursement) =>
+    selectedRows.value.includes(disbursement.id)
+  )
+);
+const selectedRowsCanBeDeleted = computed(
+  () =>
+    selectedDisbursementRows.value.length === selectedRows.value.length &&
+    selectedDisbursementRows.value.every(isActionInProgress)
+);
 
 const columns = getColumns({
   t,

@@ -41,7 +41,7 @@
     </div>
 
     <!-- Gantt -->
-    <div class="mt-6">
+    <div class="mt-6" v-if="ganttData.data.length">
       <Gantt class="gantt" :phases="ganttData" />
     </div>
   </PageStateWrapper>
@@ -78,10 +78,9 @@ const isPlanned = computed(() => !!form.is_planned);
 const actionStore = useActionStore();
 const action = computed(() => actionStore.form);
 const actionStatus = computed(() => action.value?.status);
-
 const controlStarted = computed(() => {
-  const value = parseFloat(action.actual_progress_percent);
-  return !isNaN(value) && value > 0;
+  const value = parseFloat(action.value?.actual_progress_percent);
+  return !Number.isNaN(value) && value > 0;
 });
 
 const canManagePlanningAllowed = computed(() => {
@@ -150,7 +149,6 @@ const ganttData = computed(() => {
       color: '#ed7613',
     });
 
-    console.log(phase.tasks);
     (phase.tasks || []).forEach((task) => {
       data.push({
         id: `task-${task.id}`,

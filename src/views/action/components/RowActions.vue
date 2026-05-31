@@ -4,7 +4,7 @@ import { useActionRules } from '@/composables/useActionRules';
 import { usePermission } from '@/composables/usePermissions';
 import PERMISSIONS from '@/constants/permissions';
 
-const { isLocked } = useActionRules();
+const { canManageAction } = useActionRules();
 const { hasPermission } = usePermission();
 
 const props = defineProps({
@@ -15,11 +15,7 @@ const props = defineProps({
   onCopy: Function,
 });
 
-const controlStarted = computed(() => {
-  const value = parseFloat(props.row?.actual_progress_percent);
-  return !isNaN(value) && value > 0;
-});
-const isActionLocked = computed(() => isLocked(props.row.status));
+const canManageActionAllowed = computed(() => canManageAction(props.row));
 
 </script>
 
@@ -42,7 +38,7 @@ const isActionLocked = computed(() => isLocked(props.row.status));
     </button>
 
     <button
-      v-if="hasPermission(PERMISSIONS.UPDATE_ACTION) && !controlStarted && !isActionLocked"
+      v-if="hasPermission(PERMISSIONS.UPDATE_ACTION) && canManageActionAllowed"
       @click="onEdit?.(row.id)"
       class="text-primary-500 hover:text-primary-800"
     >
@@ -50,7 +46,7 @@ const isActionLocked = computed(() => isLocked(props.row.status));
     </button>
 
     <button
-      v-if="hasPermission(PERMISSIONS.DELETE_ACTION) && !controlStarted && !isActionLocked"
+      v-if="hasPermission(PERMISSIONS.DELETE_ACTION) && canManageActionAllowed"
       @click="onDelete?.([row.id])"
       class="text-red-600 hover:text-red-800"
     >

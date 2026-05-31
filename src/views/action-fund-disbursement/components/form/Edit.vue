@@ -41,7 +41,7 @@
               clearable
               filterable
               value-key="uuid"
-              label-key="name"
+              label-key="label"
               required
             />
             <InputReadonly
@@ -50,7 +50,7 @@
               name="action"
               :label="t('actionFundDisbursement.form.action')"
               :placeholder="t('actionFundDisbursement.form.actionPlaceholder')"
-              :model-value="form.action?.reference"
+              :model-value="actionLabel"
             />
           </div>
 
@@ -458,6 +458,15 @@ const props = defineProps({
 });
 const form = store.form;
 const fileInput = ref(null);
+
+const actionLabel = computed(() => {
+  if (!form.action) return '';
+  if (form.action.reference && form.action.name) {
+    return `${form.action.reference} - ${form.action.name}`;
+  }
+
+  return form.action.reference || form.action.name || '';
+});
 
 const openExpenseTypeModal = () => {
   if (modalExpenseType.value?.openModal) {

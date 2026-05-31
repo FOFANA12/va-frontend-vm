@@ -9,7 +9,7 @@
     </LinkButton>
 
     <LinkButton
-      v-if="hasPermission(PERMISSIONS.UPDATE_ACTION) && !controlStarted && !isActionLocked"
+      v-if="hasPermission(PERMISSIONS.UPDATE_ACTION) && canManageActionAllowed"
       :to="{ name: 'action-edit', params: { id: route.params.id } }"
       variant="primary"
       class="min-w-[100px]"
@@ -42,7 +42,7 @@ import { useActionRules } from '@/composables/useActionRules';
 import { usePermission } from '@/composables/usePermissions';
 import PERMISSIONS from '@/constants/permissions';
 
-const { isLocked } = useActionRules();
+const { canManageAction } = useActionRules();
 const { hasPermission } = usePermission();
 
 const route = useRoute();
@@ -51,14 +51,7 @@ alertStore.resetMessage();
 
 const actionStore = useActionStore();
 const action = computed(() => actionStore.form);
-const actionStatus = computed(() => action.value?.status);
-
-const controlStarted = computed(() => {
-  const value = parseFloat(action.actual_progress_percent);
-  return !isNaN(value) && value > 0;
-});
-
-const isActionLocked = computed(() => isLocked(actionStatus.value));
+const canManageActionAllowed = computed(() => canManageAction(action.value));
 
 </script>
       

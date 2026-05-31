@@ -27,7 +27,7 @@
               name="action"
               :label="t('actionFundDisbursement.form.action')"
               :placeholder="t('actionFundDisbursement.form.actionPlaceholder')"
-              :model-value="form.action?.reference"
+              :model-value="actionLabel"
             />
           </div>
 
@@ -267,6 +267,15 @@ const store = useActionFundDisbursementStore();
 const form = store.form;
 
 const { formatCurrency } = useCurrencyFormatter();
+
+const actionLabel = computed(() => {
+  if (!form.action) return '';
+  if (form.action.reference && form.action.name) {
+    return `${form.action.reference} - ${form.action.name}`;
+  }
+
+  return form.action.reference || form.action.name || '';
+});
 
 const actionCurrencyCode = computed(() => {
   return form.action?.currency || null;

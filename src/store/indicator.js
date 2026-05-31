@@ -26,6 +26,8 @@ export const useIndicatorStore = defineStore('indicator', () => {
       strategic_objective: '',
       category: '',
       name: '',
+      start_date: '',
+      end_date: '',
       description: '',
       chart_type: '',
       frequency_unit: '',

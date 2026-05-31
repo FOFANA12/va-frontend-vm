@@ -22,7 +22,7 @@
         </Button>
 
         <Button
-          v-if="hasPermission(PERMISSIONS.DELETE_ACTION) && selectedRows.length > 0"
+          v-if="hasPermission(PERMISSIONS.DELETE_ACTION) && selectedRows.length > 0 && selectedRowsCanBeDeleted"
           :icon="Trash"
           variant="danger-outline"
           customClass="sm:px-4"
@@ -78,6 +78,7 @@ import { useActionStore } from '@/store';
 import { usePageState } from '@/composables/usePageState';
 import { useDatatable } from '@/composables/useDatatable';
 import { useSwalAlerte } from '@/composables/useSwalAlerte';
+import { useActionRules } from '@/composables/useActionRules';
 
 import DatatableSearchInput from '@/components/ui/DatatableSearchInput.vue';
 import PageStateWrapper from '@/components/layout/PageStateWrapper.vue';
@@ -98,6 +99,7 @@ const router = useRouter();
 const route = useRoute();
 const store = useActionStore();
 const modalImport = ref(null);
+const { canManageAction } = useActionRules();
 
 const breadcrumbs = [
   {
@@ -139,6 +141,14 @@ const {
 } = useDatatable(store.getAll, { id: 'id', desc: true }, store);
 
 const { isLoading, hasError, errorMessage, fetchData: fetchWithState } = usePageState(fetchData);
+const selectedActionRows = computed(() =>
+  store.actions.filter((action) => selectedRows.value.includes(action.id))
+);
+const selectedRowsCanBeDeleted = computed(
+  () =>
+    selectedActionRows.value.length === selectedRows.value.length &&
+    selectedActionRows.value.every((action) => canManageAction(action))
+);
 
 const openImportModal = () => {
   modalImport.value.openModal();

@@ -33,8 +33,7 @@ export function useObjectiveRules() {
   // - upload : toujours autorisé
   // - suppression : interdit si closed/stopped
   // ---------------------------------------------------------
-  const canUploadFile = () => true;
-
+  const canUploadFile = (status) => !isLocked(status);
   const canDeleteFile = (status) => !isLocked(status);
 
   return {

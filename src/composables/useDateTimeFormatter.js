@@ -7,7 +7,9 @@ export function useDateTimeFormatter() {
 
   const formatDate = (date, format = 'DD/MM/YYYY') => {
     try {
-      const m = moment(date);
+      // Essayer d'abord DD/MM/YYYY (format de l'API), puis ISO 8601 en fallback
+      let m = moment(date, 'DD/MM/YYYY', true);
+      if (!m.isValid()) m = moment(date, moment.ISO_8601, true);
       if (!m.isValid()) return null;
       return m.locale(locale.value).format(format);
     } catch {
@@ -17,7 +19,9 @@ export function useDateTimeFormatter() {
 
   const formatDatetime = (datetime, format = 'DD/MM/YYYY [à] HH:mm') => {
     try {
-      const m = moment(datetime);
+      // Essayer d'abord DD/MM/YYYY, puis ISO 8601 en fallback
+      let m = moment(datetime, 'DD/MM/YYYY', true);
+      if (!m.isValid()) m = moment(datetime, moment.ISO_8601, true);
       if (!m.isValid()) return null;
       return m.locale(locale.value).format(format);
     } catch {

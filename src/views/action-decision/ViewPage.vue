@@ -54,11 +54,11 @@ import { useDecisionStore, useActionStore } from '@/store';
 import { usePageState } from '@/composables/usePageState';
 import PageStateWrapper from '@/components/layout/PageStateWrapper.vue';
 
-import { useIndicatorRules } from '@/composables/useIndicatorRules';
+import { useActionRules } from '@/composables/useActionRules';
 import { usePermission } from '@/composables/usePermissions';
 import PERMISSIONS from '@/constants/permissions';
 
-const { canCreateDecision, canManageDecision } = useIndicatorRules();
+const { canCreateDecision, canManageDecision } = useActionRules();
 const { hasPermission } = usePermission();
 
 const route = useRoute();

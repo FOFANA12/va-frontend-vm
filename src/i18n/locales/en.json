@@ -204,6 +204,18 @@
       "endDate": "Date de fin"
     }
   },
+  "indicator": {
+    "form": {
+      "startDate": "Date de début",
+      "startDatePlaceholder": "Sélectionnez la date de début",
+      "endDate": "Date de fin",
+      "endDatePlaceholder": "Sélectionnez la date de fin"
+    },
+    "table": {
+      "startDate": "Date de début",
+      "endDate": "Date de fin"
+    }
+  },
   "settings": {
     "currency": {
       "pageTitle": "Paramètres - Devises",

@@ -74,7 +74,7 @@ const indicator = computed(() => indicatorStore.form);
 const indicatorStatus = computed(() => indicator.value?.status);
 
 const controlStarted = computed(() => {
-  const value = parseFloat(indicator.achieved_value);
+  const value = parseFloat(indicator.value?.achieved_value);
   return !isNaN(value) && value > 0;
 });
 

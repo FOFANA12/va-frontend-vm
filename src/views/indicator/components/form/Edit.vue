@@ -167,6 +167,7 @@
               id="strategic_objective"
               name="strategic_objective"
               v-model="form.strategic_objective"
+              @update:modelValue="onChangeStrategicObjective"
               :label="t('indicator.form.strategicObjective')"
               :options="strategicObjectivesFiltered"
               :placeholder="t('indicator.form.strategicObjectivePlaceholder')"
@@ -236,6 +237,32 @@
               :placeholder="t('indicator.form.namePlaceholder')"
               :error="form.errors.get('name')"
               :form="form"
+              required
+            />
+          </div>
+
+          <!-- Start date -->
+          <div class="col-span-12 md:col-span-6 lg:col-span-4">
+            <DatePicker
+              id="start_date"
+              name="start_date"
+              v-model="form.start_date"
+              :label="t('indicator.form.startDate')"
+              :placeholder="t('indicator.form.startDatePlaceholder')"
+              :error="form.errors.get('start_date')"
+              required
+            />
+          </div>
+
+          <!-- End date -->
+          <div class="col-span-12 md:col-span-6 lg:col-span-4">
+            <DatePicker
+              id="end_date"
+              name="end_date"
+              v-model="form.end_date"
+              :label="t('indicator.form.endDate')"
+              :placeholder="t('indicator.form.endDatePlaceholder')"
+              :error="form.errors.get('end_date')"
               required
             />
           </div>
@@ -385,6 +412,22 @@ const strategicMapsFiltered = ref([]);
 const strategicElementsFiltered = ref([]);
 const strategicObjectivesFiltered = ref([]);
 
+const isCreationContext = computed(() => ['create', 'copy'].includes(props.context));
+
+const normalizeDate = (date) => {
+  if (!date) return '';
+  if (typeof date === 'string') return date.slice(0, 10);
+
+  const value = new Date(date);
+  if (Number.isNaN(value.getTime())) return '';
+
+  const year = value.getFullYear();
+  const month = String(value.getMonth() + 1).padStart(2, '0');
+  const day = String(value.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+};
+
 const selectedStructure = computed(() => {
   if (!form.structure) return null;
 
@@ -437,6 +480,10 @@ const onChangeStrategicMap = (strategicMapUuid, isInit = false) => {
 const onChangeStrategicElement = (strategicElementUuid, isInit = false) => {
   if (!isInit) {
     form.strategic_objective = null;
+    if (isCreationContext.value) {
+      form.start_date = '';
+      form.end_date = '';
+    }
   }
 
   strategicObjectivesFiltered.value = [];
@@ -448,6 +495,25 @@ const onChangeStrategicElement = (strategicElementUuid, isInit = false) => {
   );
 
   strategicObjectivesFiltered.value = selectedElement?.objectives || [];
+};
+
+const onChangeStrategicObjective = (objectiveUuid, isInit = false) => {
+  if (!objectiveUuid) {
+    if (!isInit && isCreationContext.value) {
+      form.start_date = '';
+      form.end_date = '';
+    }
+    return;
+  }
+
+  const selectedObjective = strategicObjectivesFiltered.value.find(
+    (objective) => objective.uuid === objectiveUuid
+  );
+
+  if (!selectedObjective || !isCreationContext.value || isInit) return;
+
+  form.start_date = normalizeDate(selectedObjective.start_date);
+  form.end_date = normalizeDate(selectedObjective.end_date);
 };
 
 onMounted(() => {

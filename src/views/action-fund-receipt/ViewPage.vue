@@ -19,7 +19,7 @@
           </LinkButton>
 
           <LinkButton
-          v-if="hasPermission(PERMISSIONS.UPDATE_FUND_RECEIPT)"
+            v-if="hasPermission(PERMISSIONS.UPDATE_FUND_RECEIPT) && canManage"
             :to="{ name: 'action-fund-receipt-edit', params: { id: route.params.id } }"
             variant="primary"
             class="min-w-[100px]"
@@ -63,6 +63,7 @@ const route = useRoute();
 const store = useActionFundReceiptStore();
 const form = store.form;
 store.resetForm();
+const canManage = computed(() => form.action?.status?.code === 'in_progress');
 
 const breadcrumbs = [
   { title: 'sidebar.dashboard', disabled: false, to: '/' },

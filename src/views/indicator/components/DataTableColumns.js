@@ -68,6 +68,16 @@ export function getColumns({ t, onEdit, onDelete, onView, onCopy }) {
       cell: (info) => info.getValue(),
     }),
 
+    columnHelper.accessor('start_date', {
+      header: () => t('indicator.table.startDate'),
+      cell: (info) => info.getValue(),
+    }),
+
+    columnHelper.accessor('end_date', {
+      header: () => t('indicator.table.endDate'),
+      cell: (info) => info.getValue(),
+    }),
+
     columnHelper.accessor('lead_structure', {
       header: () => t('indicator.table.leadStructure'),
       cell: (info) => info.getValue(),

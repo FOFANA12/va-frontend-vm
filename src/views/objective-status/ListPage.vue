@@ -48,7 +48,7 @@
         <tbody>
           <tr v-if="!objectiveStatusStore.statuses || objectiveStatusStore.statuses.length === 0">
             <td colspan="4" class="bg-white text-center py-4 text-gray-500 border border-gray-100">
-              {{ t('strategicObjective.table.noData') }}
+              {{ t('strategicObjectiveStatus.table.noData') }}
             </td>
           </tr>
           <tr

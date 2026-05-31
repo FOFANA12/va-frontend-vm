@@ -1677,7 +1677,7 @@
       "name": "Nom de la phase",
       "startDate": "Date de début",
       "endDate": "Date de fin",
-      "weight": "Poids (%)",
+      "weight": "Poids",
       "progressPercent": "Progression (%)",
       "progressPercentPlaceholder": "Sélectionnez un pourcentage",
       "forecast": "Progression prévue",
@@ -1905,7 +1905,7 @@
     }
   },
   "decisionStatus": {
-    "btnAdd": "Nouveau statut",
+    "btnAdd": "Traiter la décision",
     "modalTitleCreation": "Ajout de nouveau statut",
     "modalTitleOverview": "Aperçu du statut",
     "form": {
@@ -1968,6 +1968,10 @@
       "reference": "Référence",
       "name": "Nom",
       "namePlaceholder": "Entrez le nom",
+      "startDate": "Date de début",
+      "startDatePlaceholder": "Sélectionnez la date de début",
+      "endDate": "Date de fin",
+      "endDatePlaceholder": "Sélectionnez la date de fin",
       "description": "Description",
       "descriptionPlaceholder": "Entrez la description",
       "leadStructure": "Structure pilote",
@@ -1999,6 +2003,8 @@
       "structure": "Structure concernée",
       "leadStructure": "Structure pilote",
       "reference": "Référence",
+      "startDate": "Date de début",
+      "endDate": "Date de fin",
       "chartType": "Type de graphique",
       "initialValue": "Valeur initiale",
       "finalTargetValue": "Valeur cible finale",

@@ -7,7 +7,7 @@
           <InputReadonly
             id="start_date"
             name="start_date"
-            type="date"
+            type="text"
             :label="t('indicatorPlanning.form.startDate')"
             :placeholder="t('indicatorPlanning.form.startDatePlaceholder')"
             :modelValue="form.start_date"
@@ -20,7 +20,7 @@
           <InputReadonly
             id="end_date"
             name="end_date"
-            type="date"
+            type="text"
             :label="t('indicatorPlanning.form.endDate')"
             :placeholder="t('indicatorPlanning.form.endDatePlaceholder')"
             :modelValue="form.end_date"
@@ -203,18 +203,20 @@ const generatePeriods = async () => {
 
   const { start_date: sd, end_date: ed, frequency_unit: fu, frequency_value: fv } = form;
 
-  if (!moment(sd, 'YYYY-MM-DD', true).isValid()) {
+  const DATE_FORMAT = moment(sd, 'YYYY-MM-DD', true).isValid() ? 'YYYY-MM-DD' : 'DD/MM/YYYY';
+
+  if (!moment(sd, DATE_FORMAT, true).isValid()) {
     form.errors.set('start_date', t('indicatorPlanning.validation.invalidStartDate'));
     return;
   }
 
-  if (!moment(ed, 'YYYY-MM-DD', true).isValid()) {
+  if (!moment(ed, DATE_FORMAT, true).isValid()) {
     form.errors.set('end_date', t('indicatorPlanning.validation.invalidEndDate'));
     return;
   }
 
-  const startDate = moment(sd, 'YYYY-MM-DD', true);
-  const endDate = moment(ed, 'YYYY-MM-DD', true);
+  const startDate = moment(sd, DATE_FORMAT, true);
+  const endDate = moment(ed, DATE_FORMAT, true);
 
   if (endDate.isBefore(startDate)) {
     form.errors.set('end_date', t('indicatorPlanning.validation.endBeforeStart'));

@@ -26,6 +26,7 @@
         </LinkButton>
 
         <SubmitButton
+          v-if="canEditPlanning"
           :busy="form.busy"
           customClass="min-w-[100px] bg-primary-500 px-3 text-white rounded-lg hover:bg-primary-600 transition duration-150 flex items-center justify-center"
         >
@@ -42,7 +43,8 @@
       </div>
 
       <div class="mt-6">
-        <Form context="edit" />
+        <EditForm v-if="canEditPlanning" context="edit" />
+        <ViewForm v-else :isPlanned="form.is_planned" />
       </div>
     </form>
   </PageStateWrapper>
@@ -50,7 +52,8 @@
     
 <script setup>
 import { Eye, Save } from 'lucide-vue-next';
-import Form from './components/form/Edit.vue';
+import EditForm from './components/form/Edit.vue';
+import ViewForm from './components/form/View.vue';
 
 import { useActionStore, useActionPlanningStore, useAlertStore } from '@/store';
 import { useSwalAlerte } from '@/composables/useSwalAlerte';
@@ -59,11 +62,18 @@ import PageStateWrapper from '@/components/layout/PageStateWrapper.vue';
 
 import { usePermission } from '@/composables/usePermissions';
 import PERMISSIONS from '@/constants/permissions';
+import { useActionRules } from '@/composables/useActionRules';
 const { hasPermission } = usePermission();
+const { canPlanned } = useActionRules();
 
 const route = useRoute();
 const store = useActionPlanningStore();
 const actionStore = useActionStore();
+const actionStatus = computed(() => actionStore.form?.status);
+const controlStarted = computed(() => {
+  const value = parseFloat(actionStore.form?.actual_progress_percent);
+  return !Number.isNaN(value) && value > 0;
+});
 const alertStore = useAlertStore();
 const { showSimpleAlerte } = useSwalAlerte();
 const form = store.form;
@@ -80,6 +90,14 @@ const showRoute = computed(() => {
     name: route.name.replace(/-edit$/, '-show'),
     params: { id: route.params.id },
   };
+});
+
+const canEditPlanning = computed(() => {
+  return (
+    hasPermission(PERMISSIONS.ACT_MANAGE_PLANNING) &&
+    canPlanned(actionStatus.value) &&
+    !controlStarted.value
+  );
 });
 
 const {

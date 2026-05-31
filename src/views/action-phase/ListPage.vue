@@ -19,7 +19,7 @@
         v-if="
           actionStore.form.is_planned &&
           hasPermission(PERMISSIONS.ACT_MANAGE_PHASES) &&
-          canManagePhases
+          canManagePhasesAllowed
         "
         :icon="RefreshCw"
         variant="primary-outline"
@@ -30,7 +30,7 @@
       </Button>
 
       <Button
-        v-if="hasPermission(PERMISSIONS.ACT_MANAGE_PHASES) && canManagePhases"
+        v-if="hasPermission(PERMISSIONS.ACT_MANAGE_PHASES) && canManagePhasesAllowed"
         :icon="Plus"
         variant="primary"
         customClass="sm:px-4"
@@ -67,7 +67,7 @@
 
             <div
               class="flex items-center gap-4 mr-4"
-              v-if="hasPermission(PERMISSIONS.ACT_MANAGE_PHASES) && canManagePhases"
+              v-if="hasPermission(PERMISSIONS.ACT_MANAGE_PHASES) && canManagePhasesAllowed"
             >
               <button
                 type="button"
@@ -77,7 +77,7 @@
                 <Edit class="w-5 h-5" />
               </button>
               <button
-                v-if="hasPermission(PERMISSIONS.ACT_MANAGE_PHASES) && canManagePhases"
+                v-if="hasPermission(PERMISSIONS.ACT_MANAGE_PHASES) && canManagePhasesAllowed"
                 type="button"
                 class="text-red-500 hover:text-red-700 transition-colors"
                 @click.stop.prevent="onDeletePhase(phase.id)"
@@ -180,7 +180,7 @@
                 </h2>
 
                 <button
-                  v-if="hasPermission(PERMISSIONS.ACT_MANAGE_PHASES) && canManagePhases"
+                  v-if="hasPermission(PERMISSIONS.ACT_MANAGE_PHASES) && canManagePhasesAllowed"
                   type="button"
                   class="text-green-500 hover:text-green-700 transition-colors"
                   @click.stop.prevent="openCreateTaskModal(phase.id)"
@@ -255,7 +255,7 @@
 
                     <td class="px-4 py-2 border-t border-gray-200 text-center">
                       <button
-                        v-if="hasPermission(PERMISSIONS.ACT_MANAGE_PHASES) && canManagePhases"
+                        v-if="hasPermission(PERMISSIONS.ACT_MANAGE_PHASES) && canUpdateTaskStatusAllowed"
                         type="button"
                         class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium transition"
                         :class="
@@ -286,7 +286,7 @@
                           <Eye class="w-5 h-5" />
                         </button>
                         <button
-                          v-if="hasPermission(PERMISSIONS.ACT_MANAGE_PHASES) && canManagePhases"
+                          v-if="hasPermission(PERMISSIONS.ACT_MANAGE_PHASES) && canManagePhasesAllowed"
                           type="button"
                           class="text-primary-500 hover:text-primary-800 transition"
                           @click.stop.prevent="openEditTaskModal(task.id)"
@@ -294,7 +294,7 @@
                           <Edit class="w-5 h-5" />
                         </button>
                         <button
-                          v-if="hasPermission(PERMISSIONS.ACT_MANAGE_PHASES) && canManagePhases"
+                          v-if="hasPermission(PERMISSIONS.ACT_MANAGE_PHASES) && canManagePhasesAllowed"
                           type="button"
                           class="text-red-500 hover:text-red-700 transition"
                           @click.stop.prevent="onDeleteTask(task.id)"
@@ -343,13 +343,13 @@ const actionStore = useActionStore();
 const phaseStore = useActionPhaseStore();
 const taskStore = useTaskStore();
 
-const { isLocked } = useActionRules();
+const { canManagePhases, canUpdateTaskStatus } = useActionRules();
 const { hasPermission } = usePermission();
 
 const actionStatus = computed(() => actionStore.form?.status);
-const isActionLocked = computed(() => isLocked(actionStatus.value));
 
-const canManagePhases = computed(() => !isActionLocked.value);
+const canManagePhasesAllowed = computed(() => canManagePhases(actionStatus.value));
+const canUpdateTaskStatusAllowed = computed(() => canUpdateTaskStatus(actionStatus.value));
 
 const {
   isLoading,

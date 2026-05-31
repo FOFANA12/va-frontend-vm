@@ -39,7 +39,7 @@ export const useIndicatorControlStore = defineStore('indicatorControl', () => {
     }
   };
 
-  const create = async (indicatorPeriodId) => {
+  const create = async () => {
     form.value.clear();
     form.value.busy = true;
     try {
@@ -67,13 +67,9 @@ export const useIndicatorControlStore = defineStore('indicatorControl', () => {
         }
       }
 
-      const response = await api.post(
-        endpoints.indicatorControl.create(indicatorPeriodId),
-        formData,
-        {
-          headers: { 'Content-Type': 'multipart/form-data' },
-        }
-      );
+      const response = await api.post(endpoints.indicatorControl.create(), formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
 
       return response.data;
     } catch (error) {

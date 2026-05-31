@@ -12,6 +12,8 @@ const props = defineProps({
   onEdit: Function,
   onDelete: Function,
 });
+
+const canManage = computed(() => props.row?.action?.status?.code === 'in_progress');
 </script>
 
 <template>
@@ -33,7 +35,7 @@ const props = defineProps({
     </button>
 
     <button
-      v-if="hasPermission(PERMISSIONS.UPDATE_FUND_DISBURSEMENT)"
+      v-if="hasPermission(PERMISSIONS.UPDATE_FUND_DISBURSEMENT) && canManage"
       @click="onEdit?.(row.id)"
       class="text-primary-500 hover:text-primary-800"
     >
@@ -41,7 +43,7 @@ const props = defineProps({
     </button>
 
     <button
-      v-if="hasPermission(PERMISSIONS.DELETE_FUND_DISBURSEMENT)"
+      v-if="hasPermission(PERMISSIONS.DELETE_FUND_DISBURSEMENT) && canManage"
       @click="onDelete?.([row.id])"
       class="text-red-600 hover:text-red-800"
     >

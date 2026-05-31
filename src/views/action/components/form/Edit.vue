@@ -827,7 +827,7 @@
 </template>
   
   <script setup>
-import { useActionStore, useSettingsCurrencyStore, useAlertStore } from '@/store';
+import { useActionStore, useSettingsCurrencyStore, useAlertStore, useAuthStore } from '@/store';
 import SearchInput from '@/components/ui/SearchInput.vue';
 import TagBadge from '../TagBadge.vue';
 import BeneficiariesPickerModal from '../BeneficiariesPickerModal.vue';
@@ -837,6 +837,7 @@ import { Trash2 } from 'lucide-vue-next';
 
 const store = useActionStore();
 const alertStore = useAlertStore();
+const authStore = useAuthStore();
 
 const props = defineProps({
   context: {
@@ -1105,7 +1106,19 @@ onMounted(async () => {
     form.currency = store.defaultCurrency?.code || currencyStore.defaultCurrency?.code;
   }
 
-  if (props.context !== 'create') {
+  if (props.context === 'create') {
+    const employeeStructure = authStore.user?.is_employee ? authStore.structure : null;
+    if (employeeStructure) {
+      const found = operationalStructures.value.find((s) => s.uuid === employeeStructure.uuid);
+      if (found) {
+        form.structure = employeeStructure.uuid;
+        onChangeStructure(employeeStructure.uuid);
+        if (actionPlansFiltered.value.length === 1) {
+          form.action_plan = actionPlansFiltered.value[0].uuid;
+        }
+      }
+    }
+  } else {
     if (form.structure) onChangeStructure(form.structure, true);
     if (form.project_owner) onChangeProjectOwner(form.project_owner, true);
     if (form.responsible_structure) onChangeResponsibleStructure(form.responsible_structure, true);

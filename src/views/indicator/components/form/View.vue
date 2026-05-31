@@ -125,6 +125,28 @@
             />
           </div>
 
+          <!-- Start date -->
+          <div class="col-span-12 md:col-span-6 lg:col-span-4">
+            <InputReadonly
+              id="start_date"
+              name="start_date"
+              :label="t('indicator.form.startDate')"
+              :placeholder="t('indicator.form.startDatePlaceholder')"
+              :modelValue="form.start_date"
+            />
+          </div>
+
+          <!-- End date -->
+          <div class="col-span-12 md:col-span-6 lg:col-span-4">
+            <InputReadonly
+              id="end_date"
+              name="end_date"
+              :label="t('indicator.form.endDate')"
+              :placeholder="t('indicator.form.endDatePlaceholder')"
+              :modelValue="form.end_date"
+            />
+          </div>
+
           <!-- Initial value -->
           <div class="col-span-12 md:col-span-6 lg:col-span-4">
             <InputReadonly
