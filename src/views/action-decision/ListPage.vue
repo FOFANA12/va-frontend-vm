@@ -83,8 +83,7 @@ const router = useRouter();
 const actionStore = useActionStore();
 const decisionStore = useDecisionStore();
 
-const action = computed(() => actionStore.form);
-const actionStatus = computed(() => action.value?.status);
+const actionStatus = computed(() => actionStore.form?.status);
 const canCreateAllowed = computed(() => canCreateDecision(actionStatus.value));
 const canManageAllowed = computed(() => canManageDecision(actionStatus.value));
 
@@ -150,6 +149,8 @@ const resetPageAndRefresh = async (clearSearch = false) => {
 };
 
 const deleteRows = async (ids) => {
+  if (!hasPermission(PERMISSIONS.ACT_MANAGE_DECISIONS) || !canManageAllowed.value) return;
+
   const isMultiple = Array.isArray(ids) && ids.length > 1;
   const confirmationMessage = isMultiple
     ? t('common.sweetalert.actions.confirmDeleteSelected')

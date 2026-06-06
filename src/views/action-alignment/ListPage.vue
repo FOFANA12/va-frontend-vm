@@ -16,7 +16,7 @@
       </LinkButton>
 
       <Button
-        v-if="hasPermission(PERMISSIONS.ACT_MANAGE_ALIGNMENT) && alignmentAllowed && selectedRows.length > 0"
+        v-if="canManageAlignmentAllowed && selectedRows.length > 0"
         :icon="Trash"
         variant="danger-outline"
         customClass="sm:px-4"
@@ -26,7 +26,7 @@
       </Button>
 
       <LinkButton
-        v-if="hasPermission(PERMISSIONS.ACT_MANAGE_ALIGNMENT) && actionStore.form.is_planned && alignmentAllowed"
+        v-if="canManageAlignmentAllowed"
         :to="alignmentRoute"
         :icon="Plus"
         variant="primary"
@@ -86,6 +86,12 @@ const alignmentStore = useActionAlignmentStore();
 const action = computed(() => actionStore.form);
 const actionStatus = computed(() => action.value?.status);
 const alignmentAllowed = computed(() => canManageAlignment(actionStatus.value));
+const canManageAlignmentAllowed = computed(
+  () =>
+    hasPermission(PERMISSIONS.ACT_MANAGE_ALIGNMENT) &&
+    action.value?.is_planned &&
+    alignmentAllowed.value
+);
 
 const alignmentRoute = computed(() => {
   return {
@@ -114,17 +120,20 @@ const {
 
 const { isLoading, hasError, errorMessage, fetchData: fetchWithState } = usePageState(fetchData);
 
-const columns = getColumns({
-  t,
-  onView: (id) => {
-    const url = router.resolve({
-      name: 'strategicObjective-show',
-      params: { id },
-    }).href;
-    window.open(url, '_blank');
-  },
-  onUnalign: (ids) => unalign(ids),
-});
+const columns = computed(() =>
+  getColumns({
+    t,
+    onView: (id) => {
+      const url = router.resolve({
+        name: 'strategicObjective-show',
+        params: { id },
+      }).href;
+      window.open(url, '_blank');
+    },
+    onUnalign: (ids) => unalign(ids),
+    canUnalign: canManageAlignmentAllowed.value,
+  })
+);
 
 const resetPageAndRefresh = async (clearSearch = false) => {
   if (clearSearch) searchTerm.value = null;
@@ -134,6 +143,8 @@ const resetPageAndRefresh = async (clearSearch = false) => {
 };
 
 const unalign = async (ids) => {
+  if (!canManageAlignmentAllowed.value) return;
+
   const isMultiple = Array.isArray(ids) && ids.length > 1;
   const confirmationMessage = isMultiple
     ? t('alignment.sweetalert.confirmUnalignSelected')

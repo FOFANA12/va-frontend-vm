@@ -15,8 +15,8 @@
           {{ t('decision.btnList') }}
         </LinkButton>
 
-        <!-- v-if="store.canHaveDecision" -->
         <SubmitButton
+          v-if="canCreateAllowed"
           :busy="form.busy"
           customClass="min-w-[100px] bg-primary-500 px-3 text-white rounded-lg hover:bg-primary-600 transition duration-150 flex items-center justify-center"
         >
@@ -43,20 +43,30 @@
 import { Save } from 'lucide-vue-next';
 import Form from './components/form/Edit.vue';
 
-import { useDecisionStore, useAlertStore } from '@/store';
+import { useDecisionStore, useAlertStore, useIndicatorStore } from '@/store';
 import { useSwalAlerte } from '@/composables/useSwalAlerte';
 import { usePageState } from '@/composables/usePageState';
 import PageStateWrapper from '@/components/layout/PageStateWrapper.vue';
+import { useIndicatorRules } from '@/composables/useIndicatorRules';
+import { usePermission } from '@/composables/usePermissions';
+import PERMISSIONS from '@/constants/permissions';
 
 const route = useRoute();
 const router = useRouter();
 const store = useDecisionStore();
+const indicatorStore = useIndicatorStore();
 const alertStore = useAlertStore();
 const { showSimpleAlerte } = useSwalAlerte();
+const { canCreateDecision } = useIndicatorRules();
+const { hasPermission } = usePermission();
 const form = store.form;
 
 const decidableType = 'indicators';
 const decidableId = route.params.id;
+const indicatorStatus = computed(() => indicatorStore.form?.status);
+const canCreateAllowed = computed(
+  () => hasPermission(PERMISSIONS.IND_MANAGE_DECISIONS) && canCreateDecision(indicatorStatus.value)
+);
 
 store.resetForm();
 alertStore.resetMessage();

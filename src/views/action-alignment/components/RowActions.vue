@@ -5,6 +5,10 @@ const props = defineProps({
   row: Object,
   onView: Function,
   onUnalign: Function,
+  canUnalign: {
+    type: Boolean,
+    default: false,
+  },
 });
 </script>
 
@@ -18,6 +22,7 @@ const props = defineProps({
     </button>
 
     <button
+      v-if="canUnalign"
       @click="onUnalign?.([row.id])"
       class="text-red-600 hover:text-red-800"
     >

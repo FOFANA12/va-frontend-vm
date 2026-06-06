@@ -255,15 +255,20 @@
 
                     <td class="px-4 py-2 border-t border-gray-200 text-center">
                       <button
-                        v-if="hasPermission(PERMISSIONS.ACT_MANAGE_PHASES) && canUpdateTaskStatusAllowed"
                         type="button"
                         class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium transition"
-                        :class="
+                        :class="[
                           task.is_completed
-                            ? 'bg-green-100 text-green-700 hover:bg-green-200'
-                            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                        "
-                        @click.stop.prevent="toggleTask(task)"
+                            ? 'bg-green-100 text-green-700'
+                            : 'bg-gray-100 text-gray-600',
+                          canToggleTaskStatus
+                            ? task.is_completed
+                              ? 'hover:bg-green-200'
+                              : 'hover:bg-gray-200'
+                            : 'cursor-default opacity-80',
+                        ]"
+                        :disabled="!canToggleTaskStatus"
+                        @click.stop.prevent="handleToggleTask(task)"
                       >
                         <template v-if="task.is_completed">
                           ✅ {{ t('actionPhase.tasks.table.completed') }}
@@ -350,6 +355,9 @@ const actionStatus = computed(() => actionStore.form?.status);
 
 const canManagePhasesAllowed = computed(() => canManagePhases(actionStatus.value));
 const canUpdateTaskStatusAllowed = computed(() => canUpdateTaskStatus(actionStatus.value));
+const canToggleTaskStatus = computed(
+  () => hasPermission(PERMISSIONS.ACT_MANAGE_PHASES) && canUpdateTaskStatusAllowed.value
+);
 
 const {
   isLoading,
@@ -391,6 +399,11 @@ const toggleTask = async (task) => {
     task.is_completed = result.task.is_completed;
     showSimpleAlerte({ icon: 'success', text: result.message });
   } catch (_) {}
+};
+
+const handleToggleTask = async (task) => {
+  if (!canToggleTaskStatus.value) return;
+  await toggleTask(task);
 };
 
 const handleUseDefaultPhases = async () => {

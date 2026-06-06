@@ -1,14 +1,4 @@
 <template>
-  <!-- <div class="w-full mx-auto bg-white rounded-lg" v-if="!decisionStore.canHaveDecision">
-    <div class="card-body p-4">
-      <div class="flex flex-col items-center justify-center py-6 text-center">
-        <p class="text-lg text-red-600">
-          {{ t('decision.actionNotInProgress') }}
-        </p>
-      </div>
-    </div>
-  </div> -->
-
   <div class="w-full mx-auto bg-white rounded-lg my-6" v-if="context !== 'create'">
     <div class="card-header">
       <h2 class="text-xl p-4 pt-2 pb-2">

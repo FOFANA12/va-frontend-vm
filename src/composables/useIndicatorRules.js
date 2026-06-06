@@ -16,16 +16,16 @@ export function useIndicatorRules() {
 
   // -------------------------------------------------------------------
   // 🔵 Règle : Gestion d’un indicateur (edit, delete)
-  // - gestion : interdit seulement si closed/stopped
+  // - autorisé seulement en created/planned
   // -------------------------------------------------------------------
-  const canManageIndicator = (status) => !isLocked(status);
+  const canManageIndicator = (status) =>
+    ['created', 'planned'].includes(normalizeStatus(status));
 
   // -------------------------------------------------------------------
   // 🔵 Règle : Planning de l’indicateur (create/edit/delete planning)
-  // - autorisé si status ∈ [created, planned, in_progress]
-  // - interdit si closed ou stopped
+  // - autorisé seulement en created/planned
   // -------------------------------------------------------------------
-  const canPlanned = (status) => !isLocked(status);
+  const canPlanned = (status) => ['created', 'planned'].includes(normalizeStatus(status));
 
   // -------------------------------------------------------------------
   // 🔵 CONTRÔLE
@@ -38,10 +38,11 @@ export function useIndicatorRules() {
 
   // ---------------------------------------------------------
   // 🔵 DECISIONS
-  // - création : uniquement "in_progress"
+  // - création : autorisée tant que l'indicateur n'est pas figé
   // - gestion : interdit seulement si closed/stopped
   // ---------------------------------------------------------
-  const canCreateDecision = (status) => normalizeStatus(status) === 'in_progress';
+  const canCreateDecision = (status) =>
+    ['created', 'planned', 'in_progress'].includes(normalizeStatus(status));
 
   const canManageDecision = (status) => !isLocked(status);
 

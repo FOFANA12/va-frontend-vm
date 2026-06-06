@@ -15,7 +15,6 @@
           {{ t('decision.btnList') }}
         </LinkButton>
 
-        <!-- v-if="store.canHaveDecision" -->
         <SubmitButton
           :busy="form.busy"
           customClass="min-w-[100px] bg-primary-500 px-3 text-white rounded-lg hover:bg-primary-600 transition duration-150 flex items-center justify-center"

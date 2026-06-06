@@ -178,6 +178,8 @@ const resetPageAndRefresh = async (clearSearch = false) => {
 };
 
 const deleteRows = async (ids) => {
+  if (!canDelete.value) return;
+
   const isMultiple = Array.isArray(ids) && ids.length > 1;
   const confirmationMessage = isMultiple
     ? t('common.sweetalert.actions.confirmDeleteSelected')

@@ -6,7 +6,6 @@ import Form from 'vform';
 export const useDecisionStore = defineStore('contract', () => {
   const decisions = ref([]);
   const priorityLevels = ref([]);
-  const canHaveDecision = ref(false);
 
   const form = ref(
     new Form({
@@ -169,7 +168,6 @@ export const useDecisionStore = defineStore('contract', () => {
 
   const requirements = async (decidableType, decidableId) => {
     priorityLevels.value = [];
-    canHaveDecision.value = false;
 
     try {
       const params = {
@@ -180,7 +178,6 @@ export const useDecisionStore = defineStore('contract', () => {
       const { data } = await api.get(endpoints.decision.requirements, { params });
 
       priorityLevels.value = data.priority_levels;
-      canHaveDecision.value = data.can_have_decision;
 
       return data;
     } catch (error) {
@@ -217,7 +214,6 @@ export const useDecisionStore = defineStore('contract', () => {
   return {
     decisions,
     priorityLevels,
-    canHaveDecision,
     form,
     meta,
     serverParams,

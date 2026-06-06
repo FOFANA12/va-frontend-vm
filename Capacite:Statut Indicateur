@@ -1,0 +1,34 @@
+
+• Voici le tableau pour indicateur, adapté à ses vrais statuts.
+
+   Capacité / Statut               Créée    Planifiée    En réalisation    En arrêt    Clôturée
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ━━━━━━━  ━━━━━━━━━━━  ━━━━━━━━━━━━━━━━  ━━━━━━━━━━  ━━━━━━━━━━
+   Modifier l’indicateur             Oui          Oui               Oui        Figé        Figé
+  ──────────────────────────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Planning                          Oui          Oui               Oui        Figé        Figé
+  ──────────────────────────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Créer contrôle                    Non          Non               Oui        Figé        Figé
+  ──────────────────────────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Gérer contrôle (delete)           Non          Non               Oui        Figé        Figé
+  ──────────────────────────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Créer décision                    Oui          Oui               Oui        Figé        Figé
+  ──────────────────────────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Gérer décision (edit/delete)      Oui          Oui               Oui        Figé        Figé
+  ──────────────────────────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Upload fichier                    Oui          Oui               Oui        Figé        Figé
+  ──────────────────────────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Supprimer fichier                 Oui          Oui               Oui        Figé        Figé
+
+  Notes :
+
+  - Il n’y a pas de Brouillon pour indicateur.
+  - Il n’y a pas de Phases ni Alignement sur indicateur dans le code actuel.
+
+  Les règles viennent de useIndicatorRules.js et des pages :
+
+  - src/composables/useIndicatorRules.js
+  - src/views/indicator-control/ListPage.vue
+  - src/views/indicator-decision/ListPage.vue
+  - src/views/indicator/AttachmentPage.vue
+
+  Si tu veux, je peux aussi te le mettre en version “tableau image” avec les mêmes libellés exacts que ton screenshot.

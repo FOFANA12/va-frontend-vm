@@ -67,8 +67,7 @@ const actionStore = useActionStore();
 const decisionStore = useDecisionStore();
 decisionStore.resetForm();
 
-const action = computed(() => actionStore.form);
-const actionStatus = computed(() => action.value?.status);
+const actionStatus = computed(() => actionStore.form?.status);
 
 const canCreateAllowed = computed(() => canCreateDecision(actionStatus.value));
 const canManageAllowed = computed(() => canManageDecision(actionStatus.value));

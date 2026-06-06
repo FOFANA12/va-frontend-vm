@@ -57,12 +57,13 @@ export function useActionRules() {
   // -------------------------------------------------------------------
   // PHASES
   // Structure (créer/éditer/supprimer phases & tâches) : avant exécution seulement
-  // draft ✅ | created ✅ | planned ✅ | in_progress ❌ | stopped ❌ | closed ❌
-  const canManagePhases = (status) => !isLocked(status);
+  // draft ❌ | created ✅ | planned ✅ | in_progress ❌ | stopped ❌ | closed ❌
+  const canManagePhases = (status) => ['created', 'planned'].includes(normalizeStatus(status));
 
   // Statut des tâches (cocher/décocher) : autorisé pendant l'exécution
-  // draft ✅ | created ✅ | planned ✅ | in_progress ✅ | stopped ❌ | closed ❌
-  const canUpdateTaskStatus = (status) => !isFinalState(status);
+  // draft ❌ | created ✅ | planned ✅ | in_progress ✅ | stopped ❌ | closed ❌
+  const canUpdateTaskStatus = (status) =>
+    ['created', 'planned', 'in_progress'].includes(normalizeStatus(status));
   // -------------------------------------------------------------------
 
   // -------------------------------------------------------------------
@@ -75,27 +76,33 @@ export function useActionRules() {
 
   // -------------------------------------------------------------------
   // DÉCISIONS
-  // Création ET gestion uniquement pendant l'exécution (in_progress)
-  // draft ❌ | created ❌ | planned ❌ | in_progress ✅ | stopped ❌ | closed ❌
+  // Création : autorisée tant que l'action n'est pas figée
+  // draft ✅ | created ✅ | planned ✅ | in_progress ✅ | stopped ❌ | closed ❌
+  // Gestion : autorisée tant que l'action n'est pas figée
+  // draft ✅ | created ✅ | planned ✅ | in_progress ✅ | stopped ❌ | closed ❌
   // -------------------------------------------------------------------
-  const canCreateDecision = (status) => normalizeStatus(status) === 'in_progress';
-  const canManageDecision = (status) => normalizeStatus(status) === 'in_progress';
+  const canCreateDecision = (status) =>
+    ['draft', 'created', 'planned', 'in_progress'].includes(normalizeStatus(status));
+  const canManageDecision = (status) =>
+    ['draft', 'created', 'planned', 'in_progress'].includes(normalizeStatus(status));
 
   // -------------------------------------------------------------------
   // FICHIERS
-  // Upload : toujours autorisé
-  // Suppression : interdit uniquement en état final (stopped/closed)
-  // draft ✅ | created ✅ | planned ✅ | in_progress ✅ | stopped ❌ | closed ❌
+  // Upload/suppression : autorisés après création et avant état figé
+  // draft ❌ | created ✅ | planned ✅ | in_progress ✅ | stopped ❌ | closed ❌
   // -------------------------------------------------------------------
-  const canUploadFile = (status) => !isFinalState(status);
-  const canDeleteFile = (status) => !isFinalState(status);
+  const canUploadFile = (status) =>
+    ['created', 'planned', 'in_progress'].includes(normalizeStatus(status));
+  const canDeleteFile = (status) =>
+    ['created', 'planned', 'in_progress'].includes(normalizeStatus(status));
 
   // -------------------------------------------------------------------
   // ALIGNEMENT
-  // Autorisé tant que l'action n'est pas dans un état final
-  // draft ✅ | created ✅ | planned ✅ | in_progress ✅ | stopped ❌ | closed ❌
+  // Autorisé seulement quand l'action est planifiée ou en réalisation
+  // draft ❌ | created ❌ | planned ✅ | in_progress ✅ | stopped ❌ | closed ❌
   // -------------------------------------------------------------------
-  const canManageAlignment = (status) => !isFinalState(status);
+  const canManageAlignment = (status) =>
+    ['planned', 'in_progress'].includes(normalizeStatus(status));
 
   return {
     normalizeStatus,

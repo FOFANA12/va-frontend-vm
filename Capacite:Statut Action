@@ -1,0 +1,39 @@
+Voici le tableau récapitulatif de l’implémentation actuelle pour les capacités Action :
+
+   Capacité / Statut                      Brouillon    Créée    Planifiée    En réalisation    En arrêt    Clôturée
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ━━━━━━━━━━━  ━━━━━━━  ━━━━━━━━━━━  ━━━━━━━━━━━━━━━━  ━━━━━━━━━━  ━━━━━━━━━━
+   Modifier l’action                            Non      Oui          Oui               Non        Figé        Figé
+  ─────────────────────────────────────  ───────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Planning                                     Non      Oui          Oui               Non        Figé        Figé
+  ─────────────────────────────────────  ───────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Phases (créer/éditer/supprimer)              Non      Oui          Oui               Non        Figé        Figé
+  ─────────────────────────────────────  ───────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Tâches (cocher statut)                       Non      Oui          Oui               Oui        Figé        Figé
+  ─────────────────────────────────────  ───────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Créer contrôle                               Non      Non          Non               Oui        Figé        Figé
+  ─────────────────────────────────────  ───────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Gérer contrôle (delete)                      Non      Non          Non               Oui        Figé        Figé
+  ─────────────────────────────────────  ───────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Créer décision                               Oui      Oui          Oui               Oui        Figé        Figé
+  ─────────────────────────────────────  ───────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Gérer décision (edit/delete)                 Oui      Oui          Oui               Oui        Figé        Figé
+  ─────────────────────────────────────  ───────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Upload fichier                               Non      Oui          Oui               Oui        Figé        Figé
+  ─────────────────────────────────────  ───────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Supprimer fichier                            Non      Oui          Oui               Oui        Figé        Figé
+  ─────────────────────────────────────  ───────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Alignement                                   Non      Non          Oui               Oui        Figé        Figé
+  ─────────────────────────────────────  ───────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Éditer/Supprimer l’action via liste          Non      Oui          Oui               Non        Figé        Figé
+  ─────────────────────────────────────  ───────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Encaissement                                 Non      Non          Non               Oui        Figé        Figé
+  ─────────────────────────────────────  ───────────  ───────  ───────────  ────────────────  ──────────  ──────────
+   Décaissement                                 Non      Non          Non               Oui        Figé        Figé
+
+  Notes courtes :
+
+  - Figé = pas autorisé.
+  - Pour Modifier l’action, la règle réelle est aussi bloquée s’il y a déjà une activité bloquante.
+  - Pour Éditer/Supprimer l’action via liste, c’est autorisé seulement si pas de contrôle, pas d’encaissement/décaissement, et statut créée ou planifiée.
+
+  Si tu veux, je peux aussi te sortir la même chose en version “image/tableau texte” exactement comme ton screenshot.

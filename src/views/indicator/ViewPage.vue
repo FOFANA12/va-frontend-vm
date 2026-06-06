@@ -9,7 +9,7 @@
     </LinkButton>
 
     <LinkButton
-      v-if="hasPermission(PERMISSIONS.UPDATE_INDICATOR) && !controlStarted && !isIndicatorLocked"
+      v-if="hasPermission(PERMISSIONS.UPDATE_INDICATOR) && canManageIndicatorAllowed"
       :to="{ name: 'indicator-edit', params: { id: route.params.id } }"
       variant="primary"
       class="min-w-[100px]"
@@ -42,7 +42,7 @@ import { useIndicatorRules } from '@/composables/useIndicatorRules';
 import { usePermission } from '@/composables/usePermissions';
 import PERMISSIONS from '@/constants/permissions';
 
-const { isLocked } = useIndicatorRules();
+const { canManageIndicator } = useIndicatorRules();
 const { hasPermission } = usePermission();
 
 const route = useRoute();
@@ -52,12 +52,6 @@ alertStore.resetMessage();
 const indicatorStore = useIndicatorStore();
 const indicator = computed(() => indicatorStore.form);
 const indicatorStatus = computed(() => indicator.value?.status);
-
-const controlStarted = computed(() => {
-  const value = parseFloat(indicator.value?.achieved_value);
-  return !isNaN(value) && value > 0;
-});
-
-const isIndicatorLocked = computed(() => isLocked(indicatorStatus.value));
+const canManageIndicatorAllowed = computed(() => canManageIndicator(indicatorStatus.value));
 </script>
       
